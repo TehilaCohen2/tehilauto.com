@@ -200,6 +200,13 @@ def sb_get(week_start, source):
     return data[0]["payload"] if data else None
 
 
+def sb_week_exists(week_start):
+    r = _call("GET", _sb_url(), headers=_sb_headers(), params={
+        "week_start": f"eq.{week_start}", "select": "source", "limit": "1",
+    })
+    return bool(r.json())
+
+
 def sb_save(week_start, week_end, source, payload):
     headers = {**_sb_headers(), "Content-Type": "application/json",
                "Prefer": "resolution=merge-duplicates,return=minimal"}
@@ -486,6 +493,16 @@ def main():
         start = end - dt.timedelta(days=WINDOW_DAYS - 1)
     prev_start = start - dt.timedelta(days=WINDOW_DAYS)
 
+    # תזמון גיבוי: אם כבר נשלח דוח לשבוע הזה (נשמר ב-Supabase), לא שולחים שוב.
+    # הרצה ידנית לעולם לא נדלגת.
+    if not custom and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        try:
+            if sb_week_exists(start):
+                print("דוח לשבוע הזה כבר נשלח, מדלגת.")
+                return 0
+        except SourceError:
+            pass  # אם הבדיקה נכשלה, ממשיכים ושולחים
+
     fetchers = {
         "gsc": fetch_gsc, "ga4_traffic": fetch_traffic, "ga4_engagement": fetch_engagement,
         "ga4_video": fetch_video, "ga4_leads": fetch_leads,
@@ -512,16 +529,17 @@ def main():
             prev[name] = None
             errors["supabase"] = str(exc)
 
-    for name, payload in ({} if custom else data).items():
-        try:
-            sb_save(start, end, name, payload)
-        except SourceError as exc:
-            errors["supabase"] = str(exc)
-
     label = "סיכום מותאם" if custom else "סיכום שבועי"
     subject = f"{label} tehilauto.com: {fmt_date(start)}–{fmt_date(end)}"
     send_mail(subject, build_email(start, end, data, prev, errors, custom))
     print("המייל נשלח.")
+
+    # שומרים רק אחרי שליחה מוצלחת, כדי שכישלון בשליחה יתופס בהרצת הגיבוי
+    for name, payload in ({} if custom else data).items():
+        try:
+            sb_save(start, end, name, payload)
+        except SourceError as exc:
+            print(f"שמירה ב-Supabase נכשלה ({name}): {exc}")
     return 0
 
 
