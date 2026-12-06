@@ -1068,11 +1068,11 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
 #works.wx .section-eyebrow{justify-content:center}
 #works.wx .section-title{color:var(--text)}
 #works.wx .section-sub{color:var(--muted);max-width:560px;margin:0 auto}
-.wx-track{position:relative;height:calc(var(--n) * 90vh + 100vh)}
+.wx-track{position:relative;height:calc(var(--n) * 120vh + 100vh)}
 .wx-stage{position:sticky;top:0;height:100vh;padding-top:130px;overflow:hidden;
   --tint:#F5EFE3;--soft:#FBF8F2;--accent:#C9963A;
-  background:var(--soft);transition:background .8s ease;display:grid;grid-template-columns:1fr 1.15fr}
-.wx-visual-bg{grid-column:2;grid-row:1;background:var(--tint);transition:background .8s ease}
+  background:var(--soft);transition:background 1.1s ease;display:grid;grid-template-columns:1fr 1.15fr}
+.wx-visual-bg{grid-column:2;grid-row:1;background:var(--tint);transition:background 1.1s ease}
 .wx-slides{grid-column:1/-1;grid-row:1;position:relative}
 .wx-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;pointer-events:none}
 .wx-slide.on{pointer-events:auto}
@@ -1080,9 +1080,9 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
 .wx-visual{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:0 6vw 0 4vw}
 
 /* moving parts */
-.wx-slide .mv{opacity:0;transform:translateY(46px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wx-slide .mv{opacity:0;transform:translateY(46px);transition:opacity .6s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
 .wx-stage[data-dir="up"] .wx-slide .mv{transform:translateY(-46px)}
-.wx-slide.on .mv{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 70ms + 180ms)}
+.wx-slide.on .mv{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 90ms + 260ms)}
 .wx-slide.off .mv{opacity:0;transform:translateY(-46px);transition-delay:calc(var(--d,0) * 40ms)}
 .wx-stage[data-dir="up"] .wx-slide.off .mv{transform:translateY(46px)}
 
@@ -1099,7 +1099,7 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
 /* browser mockup */
 .wx-browser{position:relative;width:min(100%,640px);border-radius:14px;background:#fff;overflow:hidden;
   box-shadow:0 30px 60px -20px rgba(40,30,10,.35),0 8px 18px rgba(40,30,10,.12);
-  opacity:0;transform:translateY(60px) scale(.9) rotate(-5deg);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  opacity:0;transform:translateY(60px) scale(.9) rotate(-5deg);transition:opacity .65s ease,transform 1.05s cubic-bezier(.2,.8,.2,1)}
 .wx-stage[data-dir="up"] .wx-browser{transform:translateY(-60px) scale(.9) rotate(5deg)}
 .wx-slide.on .wx-browser{opacity:1;transform:rotate(-2deg);transition-delay:.12s}
 .wx-slide.off .wx-browser{opacity:0;transform:translateY(-80px) scale(.92) rotate(3deg);transition-delay:0s}
@@ -1113,9 +1113,9 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
 .wx-chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;color:var(--text);font-size:13px;font-weight:600;
   padding:9px 15px;border-radius:50px;box-shadow:0 10px 24px rgba(40,30,10,.14);white-space:nowrap;
   opacity:0;transform:translate(var(--x,0),var(--y,40px)) scale(.6) rotate(var(--r,0deg));
-  transition:opacity .45s ease,transform .75s cubic-bezier(.34,1.5,.64,1)}
+  transition:opacity .6s ease,transform 1s cubic-bezier(.34,1.5,.64,1)}
 .wx-chip i{color:var(--accent);font-size:16px}
-.wx-slide.on .wx-chip{opacity:1;transform:rotate(var(--r,0deg));transition-delay:calc(var(--d,0) * 90ms + 380ms)}
+.wx-slide.on .wx-chip{opacity:1;transform:rotate(var(--r,0deg));transition-delay:calc(var(--d,0) * 110ms + 500ms)}
 .wx-slide.off .wx-chip{opacity:0;transform:translate(calc(var(--x,0) * -1),-60px) scale(.6);transition-delay:calc(var(--d,0) * 30ms)}
 
 /* rail */
@@ -1163,13 +1163,31 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
     <p class="section-sub reveal">אתרים, מערכות וטפסים שבניתי לעסקים קטנים. כל גלילה מביאה את הפרויקט הבא.</p>
   </div>
 
-  <div class="wx-track" id="wxTrack" style="--n:5">
+  <div class="wx-track" id="wxTrack" style="--n:6">
     <div class="wx-stage" id="wxStage" data-dir="down">
       <div class="wx-visual-bg" aria-hidden="true"></div>
 
       <div class="wx-slides">
 
-        <article class="wx-slide on" data-tint="#EAF1F6" data-soft="#F6F9FB" data-accent="#B0707E" aria-label="HAREL מנפחים אירועים">
+        <article class="wx-slide on" data-tint="#F3E9E2" data-soft="#FBF7F4" data-accent="#3A2E2B" aria-label="Takbit, בהקמה">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-shopping-bag" aria-hidden="true"></i>המוצר שלי · בהקמה</div>
+            <h3 class="mv" style="--d:1">Takbit</h3>
+            <div class="wx-tag mv" style="--d:2">מערכת ישראלית לניהול הזמנות</div>
+            <p class="mv" style="--d:3">חנות הזמנות עם לינק אישי לכל עסק, וכל ההזמנות במקום אחד. המערכת עדיין בשלבי הקמה ועוד לא פתוחה להרשמה.</p>
+            <div class="mv" style="--d:4"><span class="wx-note">בהקמה · בקרוב</span></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>takbit</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/takbit.jpg" data-src="assets/video/takbit-demo.mp4" aria-label="סרטון גלילה באתר Takbit"></video>
+            </div>
+            <span class="wx-chip" style="top:16%;left:8%;--d:0;--x:-40px;--y:-30px;--r:-4deg"><i class="uil uil-link" aria-hidden="true"></i>לינק אישי לכל עסק</span>
+            <span class="wx-chip" style="bottom:13%;right:8%;--d:1;--x:40px;--y:40px;--r:3deg"><i class="uil uil-clock" aria-hidden="true"></i>בקרוב</span>
+          </div>
+        </article>
+
+        <article class="wx-slide" data-tint="#EAF1F6" data-soft="#F6F9FB" data-accent="#B0707E" aria-label="HAREL מנפחים אירועים">
           <div class="wx-copy">
             <div class="wx-kind mv" style="--d:0"><i class="uil uil-desktop" aria-hidden="true"></i>אתר תדמית</div>
             <h3 class="mv" style="--d:1">HAREL</h3>
@@ -1264,7 +1282,8 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
       </div>
 
       <div class="wx-rail" role="group" aria-label="בחירת פרויקט">
-        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/harel-dot.jpg)" aria-label="HAREL" aria-current="true"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/takbit-dot.jpg)" aria-label="Takbit" aria-current="true"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/harel-dot.jpg)" aria-label="HAREL"></button>
         <button type="button" class="wx-dot" style="background-image:url(assets/img/works/neto-dot.jpg)" aria-label="NETO"></button>
         <button type="button" class="wx-dot" style="background-image:url(assets/img/works/racheli-dot.jpg)" aria-label="עמוד נחיתה לצלמת"></button>
         <button type="button" class="wx-dot" style="background-image:url(assets/img/works/yeruslavitz-dot.jpg)" aria-label="מערכת ניהול משימות"></button>
@@ -1274,7 +1293,7 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
         <button type="button" id="wxPrev" aria-label="הפרויקט הקודם">↑</button>
         <button type="button" id="wxNext" aria-label="הפרויקט הבא">↓</button>
       </div>
-      <div class="wx-count" aria-hidden="true"><b id="wxNum">01</b> / 05</div>
+      <div class="wx-count" aria-hidden="true"><b id="wxNum">01</b> / 06</div>
       <div class="sr-only" aria-live="polite" id="wxLive"></div>
     </div>
   </div>
@@ -1299,7 +1318,7 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
     if(i===cur) return;
     stage.dataset.dir=i>cur?'down':'up';
     var old=slides[cur]; old.classList.remove('on'); old.classList.add('off'); stop(old);
-    setTimeout(function(){old.classList.remove('off');},700);
+    setTimeout(function(){old.classList.remove('off');},950);
     cur=i; var s=slides[i]; s.classList.add('on'); paint(s); play(s);
     dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
     prev.disabled=i===0; next.disabled=i===n-1;
