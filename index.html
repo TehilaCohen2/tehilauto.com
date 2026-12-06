@@ -1061,71 +1061,281 @@ body.a11y-noanim .hero-sub,body.a11y-noanim .hero-cta,body.a11y-noanim .scroll-h
   </div>
 </section>
 
-<!-- WORKS -->
-<section class="section" id="works">
-  <div class="section-eyebrow reveal">תיק עבודות</div>
-  <h2 class="section-title reveal">הפרויקטים והעבודות שלי</h2>
-  <p class="section-sub reveal">מבחר פרויקטים אמיתיים — מערכות, טפסים ואתרים שבניתי לעסקים קטנים.</p>
+<!-- WORKS (scroll showcase) -->
+<style>
+#works.wx{background:var(--bg);color:var(--text);padding:0}
+#works.wx .wx-head{padding:6rem 10vw 2rem;text-align:center}
+#works.wx .section-eyebrow{justify-content:center}
+#works.wx .section-title{color:var(--text)}
+#works.wx .section-sub{color:var(--muted);max-width:560px;margin:0 auto}
+.wx-track{position:relative;height:calc(var(--n) * 90vh + 100vh)}
+.wx-stage{position:sticky;top:0;height:100vh;padding-top:130px;overflow:hidden;
+  --tint:#F5EFE3;--soft:#FBF8F2;--accent:#C9963A;
+  background:var(--soft);transition:background .8s ease;display:grid;grid-template-columns:1fr 1.15fr}
+.wx-visual-bg{grid-column:2;grid-row:1;background:var(--tint);transition:background .8s ease}
+.wx-slides{grid-column:1/-1;grid-row:1;position:relative}
+.wx-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;pointer-events:none}
+.wx-slide.on{pointer-events:auto}
+.wx-copy{padding:0 9vw 0 4vw;max-width:640px}
+.wx-visual{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:0 6vw 0 4vw}
 
-  <div class="works-grid">
-    <button type="button" class="work-card reveal" data-work="tasks" onclick="toggleWork('tasks')" aria-expanded="false" aria-controls="panel-tasks">
-      <div class="work-top-row">
-        <div class="work-icon-badge"><i class="uil uil-clipboard-notes" aria-hidden="true"></i></div>
-        <i class="uil uil-angle-down work-toggle-hint" aria-hidden="true"></i>
-      </div>
-      <h3>מערכת ניהול משימות</h3>
-      <p>מערכת פנימית לניהול ומעקב אחרי משימות ולקוחות, בהתאמה מלאה לתהליכי העבודה של העסק.</p>
-      <span class="work-more">צפייה בתהליך ←</span>
-    </button>
-    <div class="work-panel" id="panel-tasks">
-      <div class="work-panel-inner">
-        <p>מערכת ניהול משימות שבניתי למשרד רואי החשבון - מחליפה מעקב ידני בגיליונות בממשק מרוכז שמראה בדיוק מה בטיפול, מה ממתין ומה הושלם.</p>
-        <div class="video-frame" id="vf-tasks">
-          <video id="v-tasks" muted playsinline preload="metadata"><source src="assets/video/yeruslavitz-demo.mp4" type="video/mp4"></video>
-          <div class="video-play-overlay" id="ov-tasks"><div class="video-play-btn">▶</div></div>
-        </div>
-      </div>
-    </div>
+/* moving parts */
+.wx-slide .mv{opacity:0;transform:translateY(46px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wx-stage[data-dir="up"] .wx-slide .mv{transform:translateY(-46px)}
+.wx-slide.on .mv{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 70ms + 180ms)}
+.wx-slide.off .mv{opacity:0;transform:translateY(-46px);transition-delay:calc(var(--d,0) * 40ms)}
+.wx-stage[data-dir="up"] .wx-slide.off .mv{transform:translateY(46px)}
 
-    <button type="button" class="work-card reveal reveal-delay-1" data-work="forms" onclick="toggleWork('forms')" aria-expanded="false" aria-controls="panel-forms">
-      <div class="work-top-row">
-        <div class="work-icon-badge"><i class="uil uil-file-alt" aria-hidden="true"></i></div>
-        <i class="uil uil-angle-down work-toggle-hint" aria-hidden="true"></i>
-      </div>
-      <h3>טופס דיגיטלי חכם</h3>
-      <p>טופס דיגיטלי להגשת דוח שנתי, שמחליף תהליך ידני מסורבל בתהליך פשוט וברור ללקוח.</p>
-      <span class="work-more">צפייה בתהליך ←</span>
-    </button>
-    <div class="work-panel" id="panel-forms">
-      <div class="work-panel-inner">
-        <p>טופס דיגיטלי מונגש להגשת דוח שנתי — לקוחות ממלאים אונליין בכמה שלבים ברורים במקום להתמודד עם קובץ PDF מודפס.</p>
-        <div class="video-frame" id="vf-forms">
-          <video id="v-forms" muted playsinline preload="metadata"><source src="assets/video/tax-form-demo.mp4" type="video/mp4"></video>
-          <div class="video-play-overlay" id="ov-forms"><div class="video-play-btn">▶</div></div>
-        </div>
-      </div>
-    </div>
+.wx-kind{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.wx-kind i{color:var(--accent);font-size:16px}
+.wx-copy h3{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;color:var(--text);margin-bottom:.4rem}
+.wx-tag{font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:300;color:var(--accent);margin-bottom:1.4rem}
+.wx-copy p{font-size:16px;line-height:1.8;color:var(--muted);margin-bottom:2rem}
+.wx-btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;
+  font-weight:700;font-size:15px;padding:16px 30px;border-radius:50px;transition:transform .25s,box-shadow .25s}
+.wx-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.wx-note{display:inline-block;font-size:13px;color:var(--muted);border:1px dashed var(--gold-border);padding:10px 18px;border-radius:50px}
 
-    <button type="button" class="work-card reveal reveal-delay-2" data-work="landing" onclick="toggleWork('landing')" aria-expanded="false" aria-controls="panel-landing">
-      <div class="work-top-row">
-        <div class="work-icon-badge"><i class="uil uil-desktop" aria-hidden="true"></i></div>
-        <i class="uil uil-angle-down work-toggle-hint" aria-hidden="true"></i>
+/* browser mockup */
+.wx-browser{position:relative;width:min(100%,640px);border-radius:14px;background:#fff;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(40,30,10,.35),0 8px 18px rgba(40,30,10,.12);
+  opacity:0;transform:translateY(60px) scale(.9) rotate(-5deg);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.wx-stage[data-dir="up"] .wx-browser{transform:translateY(-60px) scale(.9) rotate(5deg)}
+.wx-slide.on .wx-browser{opacity:1;transform:rotate(-2deg);transition-delay:.12s}
+.wx-slide.off .wx-browser{opacity:0;transform:translateY(-80px) scale(.92) rotate(3deg);transition-delay:0s}
+.wx-stage[data-dir="up"] .wx-slide.off .wx-browser{transform:translateY(80px) scale(.92) rotate(-6deg)}
+.wx-bar{height:30px;background:#F1EEE8;display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr}
+.wx-bar span{width:9px;height:9px;border-radius:50%;background:#D9D3C7}
+.wx-bar b{flex:1;margin-left:10px;height:16px;border-radius:8px;background:#fff;font:500 10px/16px Heebo,sans-serif;color:#9C9689;padding:0 10px;overflow:hidden;white-space:nowrap}
+.wx-browser video,.wx-browser img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#eee}
+
+/* floating chips (the "sprinkles") */
+.wx-chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 15px;border-radius:50px;box-shadow:0 10px 24px rgba(40,30,10,.14);white-space:nowrap;
+  opacity:0;transform:translate(var(--x,0),var(--y,40px)) scale(.6) rotate(var(--r,0deg));
+  transition:opacity .45s ease,transform .75s cubic-bezier(.34,1.5,.64,1)}
+.wx-chip i{color:var(--accent);font-size:16px}
+.wx-slide.on .wx-chip{opacity:1;transform:rotate(var(--r,0deg));transition-delay:calc(var(--d,0) * 90ms + 380ms)}
+.wx-slide.off .wx-chip{opacity:0;transform:translate(calc(var(--x,0) * -1),-60px) scale(.6);transition-delay:calc(var(--d,0) * 30ms)}
+
+/* rail */
+.wx-rail{position:absolute;top:calc(50% + 65px);right:calc(100% / 2.15 * 1);transform:translate(50%,-50%);z-index:3;
+  display:flex;flex-direction:column;gap:12px}
+.wx-dot{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid #fff;background:#ddd center/cover;cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .3s,box-shadow .3s,border-color .3s;outline-offset:4px}
+.wx-dot:hover{transform:scale(1.08)}
+.wx-dot[aria-current="true"]{transform:scale(1.22);border-color:#fff;box-shadow:0 0 0 3px var(--accent),0 6px 16px rgba(0,0,0,.2)}
+.wx-arrows{position:absolute;top:calc(50% + 65px);right:calc(100% / 2.15 * 1 + 52px);transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:12px}
+.wx-arrows button{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .8s,opacity .3s,transform .2s}
+.wx-arrows button:hover{transform:scale(1.08)}
+.wx-arrows button:disabled{opacity:.3;cursor:default;transform:none}
+.wx-count{position:absolute;bottom:28px;left:4vw;z-index:3;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wx-count b{font-size:28px;font-weight:900;color:var(--accent);transition:color .8s}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* mobile and reduced motion: plain stacked list */
+@media(max-width:900px){
+  .wx-track{height:auto}
+  .wx-stage{position:static;height:auto;padding-top:0;display:block;background:var(--bg)}
+  .wx-visual-bg,.wx-rail,.wx-arrows,.wx-count{display:none}
+  .wx-slides{display:flex;flex-direction:column;gap:1.5rem;padding:0 16px 4rem}
+  .wx-slide{position:static;display:flex;flex-direction:column;pointer-events:auto;background:var(--soft);border-radius:22px;overflow:hidden}
+  .wx-visual{order:-1;width:100%;height:auto;padding:2.5rem 1.25rem 2rem;background:var(--tint)}
+  .wx-copy{padding:1.5rem 1.4rem 2rem}
+  .wx-copy h3{font-size:2rem}
+  .wx-chip{font-size:11.5px;padding:7px 11px}
+}
+@media(max-width:900px),(prefers-reduced-motion:reduce){
+  .wx-slide .mv,.wx-browser,.wx-chip,.wx-slide.off .mv,.wx-slide.off .wx-browser,.wx-slide.off .wx-chip{opacity:1;transform:none;transition:none}
+  .wx-slide .wx-browser{transform:rotate(-1.5deg)}
+  .wx-chip{transform:rotate(var(--r,0deg))}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:901px){
+  .wx-slide:not(.on) .mv,.wx-slide:not(.on) .wx-browser,.wx-slide:not(.on) .wx-chip{opacity:0}
+}
+</style>
+
+<section id="works" class="wx" aria-labelledby="works-title">
+  <div class="wx-head">
+    <div class="section-eyebrow reveal">תיק עבודות</div>
+    <h2 class="section-title reveal" id="works-title">הפרויקטים והעבודות שלי</h2>
+    <p class="section-sub reveal">אתרים, מערכות וטפסים שבניתי לעסקים קטנים. כל גלילה מביאה את הפרויקט הבא.</p>
+  </div>
+
+  <div class="wx-track" id="wxTrack" style="--n:5">
+    <div class="wx-stage" id="wxStage" data-dir="down">
+      <div class="wx-visual-bg" aria-hidden="true"></div>
+
+      <div class="wx-slides">
+
+        <article class="wx-slide on" data-tint="#EAF1F6" data-soft="#F6F9FB" data-accent="#B0707E" aria-label="HAREL מנפחים אירועים">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-desktop" aria-hidden="true"></i>אתר תדמית</div>
+            <h3 class="mv" style="--d:1">HAREL</h3>
+            <div class="wx-tag mv" style="--d:2">עיצובי בלונים לאירועים</div>
+            <p class="mv" style="--d:3">אתר תדמית צבעוני וחגיגי לעסק של עיצוב בלונים: ארבעה סוגי שירות, גלריית פלטות וצבעים, תהליך עבודה ברור, ושריון תאריך מהיר בוואטסאפ ישר מהעמוד.</p>
+            <div class="mv" style="--d:4"><span class="wx-note">האתר בדרך לאוויר</span></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>harel</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/harel.jpg" data-src="assets/video/harel-demo.mp4" aria-label="סרטון גלילה באתר HAREL"></video>
+            </div>
+            <span class="wx-chip" style="top:16%;right:8%;--d:0;--x:40px;--y:-30px;--r:4deg"><i class="uil uil-whatsapp" aria-hidden="true"></i>שריון תאריך בוואטסאפ</span>
+            <span class="wx-chip" style="bottom:17%;left:6%;--d:1;--x:-40px;--y:40px;--r:-5deg"><i class="uil uil-palette" aria-hidden="true"></i>גלריית צבעים</span>
+            <span class="wx-chip" style="bottom:10%;right:14%;--d:2;--x:30px;--y:50px;--r:3deg"><i class="uil uil-mobile-android" aria-hidden="true"></i>מותאם למובייל</span>
+          </div>
+        </article>
+
+        <article class="wx-slide" data-tint="#E5E9F4" data-soft="#F4F6FB" data-accent="#22357A" aria-label="NETO יעוץ מס">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-desktop" aria-hidden="true"></i>אתר תדמית</div>
+            <h3 class="mv" style="--d:1">NETO</h3>
+            <div class="wx-tag mv" style="--d:2">יעוץ מס. נטו בשבילך</div>
+            <p class="mv" style="--d:3">אתר ליועצת מס שמשדר אמינות כבר מהשנייה הראשונה: כל השירותים במקום אחד, בדיקה קצרה אם מגיע החזר מס, ותהליך עבודה בארבעה שלבים בלי בירוקרטיה מיותרת.</p>
+            <div class="mv" style="--d:4"><a class="wx-btn" href="https://tehilacohen2.github.io/tehila-cohen/" target="_blank" rel="noopener">לצפייה באתר <i class="uil uil-external-link-alt" aria-hidden="true"></i><span class="sr-only">(נפתח בלשונית חדשה)</span></a></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>neto</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/neto.jpg" data-src="assets/video/neto-demo.mp4" aria-label="סרטון גלילה באתר NETO"></video>
+            </div>
+            <span class="wx-chip" style="top:15%;left:8%;--d:0;--x:-40px;--y:-30px;--r:-4deg"><i class="uil uil-calculator" aria-hidden="true"></i>בדיקת החזר מס</span>
+            <span class="wx-chip" style="bottom:16%;right:7%;--d:1;--x:40px;--y:40px;--r:4deg"><i class="uil uil-shield-check" aria-hidden="true"></i>עיצוב שמשדר אמינות</span>
+            <span class="wx-chip" style="bottom:9%;left:16%;--d:2;--x:-30px;--y:50px;--r:-2deg"><i class="uil uil-mobile-android" aria-hidden="true"></i>מותאם למובייל</span>
+          </div>
+        </article>
+
+        <article class="wx-slide" data-tint="#F1E9E1" data-soft="#FAF6F2" data-accent="#9C7257" aria-label="עמוד נחיתה לצלמת">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-desktop" aria-hidden="true"></i>עמוד נחיתה</div>
+            <h3 class="mv" style="--d:1">עמוד נחיתה לצלמת</h3>
+            <div class="wx-tag mv" style="--d:2">נעים, ממוקד ומזמין</div>
+            <p class="mv" style="--d:3">עסק קטן בלי נוכחות דיגיטלית מקצועית מפספס לקוחות. כאן בניתי עמוד נחיתה שמציג את העסק בבירור: מי, מה, ולמה לבחור דווקא בה, בעיצוב שעובד גם במובייל וגם במחשב.</p>
+            <div class="mv" style="--d:4"><a class="wx-btn" href="https://tehilacohen2.github.io/racheli-cohen/" target="_blank" rel="noopener">לצפייה באתר <i class="uil uil-external-link-alt" aria-hidden="true"></i><span class="sr-only">(נפתח בלשונית חדשה)</span></a></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>racheli-cohen</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/racheli.jpg" data-src="assets/video/racheli-demo.mp4" aria-label="סרטון גלילה בעמוד הנחיתה לצלמת"></video>
+            </div>
+            <span class="wx-chip" style="top:16%;right:9%;--d:0;--x:40px;--y:-30px;--r:3deg"><i class="uil uil-camera" aria-hidden="true"></i>גלריית עבודות</span>
+            <span class="wx-chip" style="bottom:12%;left:8%;--d:1;--x:-40px;--y:40px;--r:-4deg"><i class="uil uil-mobile-android" aria-hidden="true"></i>מותאם למובייל</span>
+          </div>
+        </article>
+
+        <article class="wx-slide" data-tint="#F5EDDD" data-soft="#FBF8F1" data-accent="#B5852F" aria-label="מערכת ניהול משימות">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-clipboard-notes" aria-hidden="true"></i>מערכת פנימית</div>
+            <h3 class="mv" style="--d:1">מערכת ניהול משימות</h3>
+            <div class="wx-tag mv" style="--d:2">לרואי חשבון</div>
+            <p class="mv" style="--d:3">מערכת שבניתי למשרד רואי חשבון. היא מחליפה מעקב ידני בגיליונות בממשק אחד מרוכז, שמראה בדיוק מה בטיפול, מה ממתין ומה הושלם.</p>
+            <div class="mv" style="--d:4"><span class="wx-note">מערכת פנימית של הלקוח</span></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>tasks</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/yeruslavitz.jpg" data-src="assets/video/yeruslavitz-demo.mp4" aria-label="סרטון הדגמה של מערכת ניהול המשימות"></video>
+            </div>
+            <span class="wx-chip" style="top:15%;left:9%;--d:0;--x:-40px;--y:-30px;--r:-3deg"><i class="uil uil-check-circle" aria-hidden="true"></i>מה הושלם, במבט אחד</span>
+            <span class="wx-chip" style="bottom:13%;right:8%;--d:1;--x:40px;--y:40px;--r:4deg"><i class="uil uil-users-alt" aria-hidden="true"></i>מעקב לפי לקוח</span>
+          </div>
+        </article>
+
+        <article class="wx-slide" data-tint="#E7EFE8" data-soft="#F5F9F5" data-accent="#4E7A5C" aria-label="טופס דיגיטלי חכם">
+          <div class="wx-copy">
+            <div class="wx-kind mv" style="--d:0"><i class="uil uil-file-alt" aria-hidden="true"></i>טופס דיגיטלי</div>
+            <h3 class="mv" style="--d:1">טופס דיגיטלי חכם</h3>
+            <div class="wx-tag mv" style="--d:2">דוח שנתי, בלי PDF מודפס</div>
+            <p class="mv" style="--d:3">טופס מונגש להגשת דוח שנתי. הלקוחות ממלאים אותו אונליין בכמה שלבים ברורים, במקום להתמודד עם קובץ PDF מודפס.</p>
+            <div class="mv" style="--d:4"><span class="wx-note">טופס פנימי של הלקוח</span></div>
+          </div>
+          <div class="wx-visual">
+            <div class="wx-browser">
+              <div class="wx-bar" aria-hidden="true"><span></span><span></span><span></span><b>form</b></div>
+              <video muted loop playsinline preload="none" poster="assets/img/works/tax-form.jpg" data-src="assets/video/tax-form-demo.mp4" aria-label="סרטון הדגמה של הטופס הדיגיטלי"></video>
+            </div>
+            <span class="wx-chip" style="top:16%;right:8%;--d:0;--x:40px;--y:-30px;--r:4deg"><i class="uil uil-list-ol" aria-hidden="true"></i>שלב אחר שלב</span>
+            <span class="wx-chip" style="bottom:12%;left:8%;--d:1;--x:-40px;--y:40px;--r:-3deg"><i class="uil uil-eye" aria-hidden="true"></i>מונגש</span>
+          </div>
+        </article>
+
       </div>
-      <h3>עמוד נחיתה לצלמת</h3>
-      <p>עמוד נחיתה ממוקד לצלמת עצמאית — מציג את העסק בבירור,מעוצב נעים, מותאם למובייל.</p>
-      <span class="work-more">צפייה בתהליך ←</span>
-    </button>
-    <div class="work-panel" id="panel-landing">
-      <div class="work-panel-inner">
-        <p>עסק קטן בלי נוכחות דיגיטלית מקצועית מפספס לקוחות שמחפשים אותו ברשת. הפתרון: עמוד נחיתה ממוקד שמציג את העסק בבירור — מי אתם, מה אתם מציעים, ולמה לבחור בכם, בעיצוב שמתאים גם למובייל וגם לדסקטופ.</p>
-        <div class="video-frame" id="vf-landing">
-          <video id="v-landing" muted playsinline preload="metadata"><source src="assets/video/racheli-demo.mp4" type="video/mp4"></video>
-          <div class="video-play-overlay" id="ov-landing"><div class="video-play-btn">▶</div></div>
-        </div>
+
+      <div class="wx-rail" role="group" aria-label="בחירת פרויקט">
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/harel-dot.jpg)" aria-label="HAREL" aria-current="true"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/neto-dot.jpg)" aria-label="NETO"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/racheli-dot.jpg)" aria-label="עמוד נחיתה לצלמת"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/yeruslavitz-dot.jpg)" aria-label="מערכת ניהול משימות"></button>
+        <button type="button" class="wx-dot" style="background-image:url(assets/img/works/tax-form-dot.jpg)" aria-label="טופס דיגיטלי חכם"></button>
       </div>
+      <div class="wx-arrows">
+        <button type="button" id="wxPrev" aria-label="הפרויקט הקודם">↑</button>
+        <button type="button" id="wxNext" aria-label="הפרויקט הבא">↓</button>
+      </div>
+      <div class="wx-count" aria-hidden="true"><b id="wxNum">01</b> / 05</div>
+      <div class="sr-only" aria-live="polite" id="wxLive"></div>
     </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var track=document.getElementById('wxTrack'), stage=document.getElementById('wxStage');
+  if(!track) return;
+  var slides=[].slice.call(stage.querySelectorAll('.wx-slide')), dots=[].slice.call(stage.querySelectorAll('.wx-dot'));
+  var n=slides.length, cur=0, prev=document.getElementById('wxPrev'), next=document.getElementById('wxNext');
+  var mq=window.matchMedia('(max-width:900px)');
+  function vid(s){var v=s.querySelector('video'); if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src;} return v;}
+  function play(s){var v=vid(s); if(v){var p=v.play(); if(p&&p.catch)p.catch(function(){});}}
+  function stop(s){var v=s.querySelector('video'); if(v&&!v.paused)v.pause();}
+  function paint(s){
+    stage.style.setProperty('--tint',s.dataset.tint);
+    stage.style.setProperty('--soft',s.dataset.soft);
+    stage.style.setProperty('--accent',s.dataset.accent);
+  }
+  function go(i){
+    if(i===cur) return;
+    stage.dataset.dir=i>cur?'down':'up';
+    var old=slides[cur]; old.classList.remove('on'); old.classList.add('off'); stop(old);
+    setTimeout(function(){old.classList.remove('off');},700);
+    cur=i; var s=slides[i]; s.classList.add('on'); paint(s); play(s);
+    dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+    prev.disabled=i===0; next.disabled=i===n-1;
+    document.getElementById('wxNum').textContent=('0'+(i+1)).slice(-2);
+    document.getElementById('wxLive').textContent=s.getAttribute('aria-label');
+  }
+  function span(){return track.offsetHeight-window.innerHeight;}
+  function onScroll(){
+    if(mq.matches) return;
+    var r=track.getBoundingClientRect(), p=-r.top/span();
+    var i=Math.max(0,Math.min(n-1,Math.floor(p*n)));
+    go(i);
+    var visible=r.top<window.innerHeight&&r.bottom>0;
+    if(visible) play(slides[cur]); else stop(slides[cur]);
+  }
+  function scrollToSlide(i){
+    var top=track.getBoundingClientRect().top+window.pageYOffset+span()*(i+.5)/n;
+    window.scrollTo({top:top,behavior:'smooth'});
+  }
+  dots.forEach(function(d,k){d.addEventListener('click',function(){scrollToSlide(k);});});
+  prev.addEventListener('click',function(){if(cur>0)scrollToSlide(cur-1);});
+  next.addEventListener('click',function(){if(cur<n-1)scrollToSlide(cur+1);});
+  prev.disabled=true; paint(slides[0]);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  // mobile: every card is shown; play a video only while it is on screen
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      if(!mq.matches) return;
+      es.forEach(function(e){var s=e.target.closest('.wx-slide'); if(e.isIntersecting)play(s); else stop(s);});
+    },{threshold:.5});
+    slides.forEach(function(s){io.observe(s.querySelector('.wx-browser'));});
+  }
+  onScroll();
+})();
+</script>
 
 <section class="section" id="how">
   <div class="section-eyebrow reveal">התהליך</div>
