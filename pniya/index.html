@@ -131,14 +131,14 @@ footer a:hover{text-decoration:underline}
 <header class="hero wrap">
   <img src="shield.png" alt="" width="76" height="76">
   <h1>בקשת פתיחה לחברות הסינון</h1>
-  <p>אתר, תמונה או סרטון חסומים? כאן מכינים פנייה מסודרת לחברת הסינון, והיא יוצאת מהמייל האישי שלך בלחיצה אחת.</p>
+  <p>אתר, תמונה או סרטון חסומים? כאן מכינים פנייה מסודרת לחברת הסינון, ונפתחת טיוטה מוכנה במייל האישי שלך. נשאר רק ללחוץ "שליחה".</p>
   <div class="badges"><span>חינם</span><span>בלי הרשמה</span><span>שום מידע לא נשמר</span></div>
 </header>
 
 <main class="wrap">
   <section class="card" id="form-card" aria-labelledby="form-title">
     <h2 id="form-title">פנייה חדשה</h2>
-    <p class="lead">שלושה שדות, ויוצא מייל מוכן.</p>
+    <p class="lead">שלושה שדות, ונפתחת טיוטה מוכנה לשליחה.</p>
 
     <form id="form" novalidate>
       <div class="field">
@@ -167,13 +167,13 @@ footer a:hover{text-decoration:underline}
         </div>
       </fieldset>
 
-      <button type="submit" id="go" class="btn btn-gold">הכנת המייל</button>
-      <p class="note">המייל נפתח מוכן. נשאר רק ללחוץ "שליחה".</p>
+      <button type="submit" id="go" class="btn btn-gold">הכנת טיוטה</button>
+      <p class="note">שום דבר לא נשלח אוטומטית. המייל יוצא רק אחרי לחיצה על "שליחה" בתיבת המייל.</p>
     </form>
 
     <div id="results" hidden tabindex="-1" aria-live="polite">
-      <h3>המייל מוכן</h3>
-      <p>לחיצה על הכפתור פותחת את המייל לכל חברה. אחרי שנפתח, נשאר ללחוץ "שליחה".</p>
+      <h3>הטיוטה מוכנה</h3>
+      <p>לחיצה על הכפתור פותחת את הטיוטה לכל חברה. המייל יוצא רק אחרי לחיצה על "שליחה" בתוך הטיוטה.</p>
       <div id="coRows"></div>
       <details class="preview">
         <summary>הצצה לנוסח המייל</summary>
@@ -336,9 +336,9 @@ footer a:hover{text-decoration:underline}
       a.className = "btn btn-gold";
       a.href = via === "gmail" ? gmailUrl(c.to, subject, body) : mailtoUrl(c.to, subject, body);
       if (via === "gmail") { a.target = "_blank"; a.rel = "noopener"; }
-      a.textContent = "פתיחת המייל ל" + c.name;
+      a.textContent = "פתיחת הטיוטה ל" + c.name;
       const done = document.createElement("span"); done.className = "done";
-      a.addEventListener("click", () => { done.textContent = "✓ נפתח"; });
+      a.addEventListener("click", () => { done.textContent = "✓ נפתחה, נשאר ללחוץ שליחה"; });
       row.append(name, a, done); rows.appendChild(row);
     });
     $("previewText").textContent = "אל: " + cos.flatMap((c) => c.to).join(", ") + "\nנושא: " + subject + "\n\n" + body;
