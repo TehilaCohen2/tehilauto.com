@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://tehilauto.com/pniya/shield.png">
 <meta property="og:url" content="https://tehilauto.com/pniya/">
 <meta property="og:locale" content="he_IL">
+<script>if(/[?&]compact=1/.test(location.search))document.documentElement.classList.add("compact");</script>
 <link rel="icon" type="image/png" href="shield.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +111,15 @@ ol.steps li{margin-bottom:12px}
 .privacy p{margin:0}
 
 bdi[dir="ltr"]{white-space:nowrap}
+/* compact: small window opened from the bookmark */
+.compact .full-only,.compact .hero p,.compact .badges,.compact footer,.compact .skip{display:none}
+.compact .hero{padding:14px 0 10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.compact .hero img{width:36px;height:36px}
+.compact .hero h1{font-size:21px;margin:0}
+.compact .card{padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:none}
+.compact #form-card>h2,.compact #form-card>.lead{display:none}
+.compact .field{margin-bottom:12px}
+.compact body{font-size:15px}
 footer{text-align:center;padding:10px 0 40px;font-size:14px;color:var(--muted)}
 footer a{text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
@@ -173,10 +183,10 @@ footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <h2 style="font-size:24px;margin:34px 0 4px;text-align:center">שיהיה תמיד בהישג יד</h2>
-  <p style="text-align:center;color:var(--muted);margin:0 0 20px">כשנתקלים בעמוד חסום, לוחצים, והקישור כבר ממולא בטופס. אפשר לבחור אחת משתי דרכים:</p>
+  <h2 class="full-only" style="font-size:24px;margin:34px 0 4px;text-align:center">שיהיה תמיד בהישג יד</h2>
+  <p class="full-only" style="text-align:center;color:var(--muted);margin:0 0 20px">כשנתקלים בעמוד חסום, לוחצים, ונפתח חלון קטן עם הטופס והקישור כבר ממולא. אפשר לבחור אחת משתי דרכים:</p>
 
-  <div class="grid2">
+  <div class="grid2 full-only">
     <section class="card" aria-labelledby="bm-title">
       <span class="tag">הכי פשוט · כל דפדפן במחשב</span>
       <h2 id="bm-title">כפתור סימנייה</h2>
@@ -218,7 +228,7 @@ footer a:hover{text-decoration:underline}
     </section>
   </div>
 
-  <section class="card privacy" style="margin-top:22px" aria-labelledby="priv-title">
+  <section class="card privacy full-only" style="margin-top:22px" aria-labelledby="priv-title">
     <img src="shield.png" alt="">
     <div>
       <h2 id="priv-title" style="font-size:18px">פרטיות</h2>
@@ -243,7 +253,7 @@ footer a:hover{text-decoration:underline}
   // Bookmarklet: opens this page with the current page's address filled in.
   const page = location.origin + location.pathname;
   const base = /^https?:$/.test(location.protocol) ? page : "https://tehilauto.com/pniya/";
-  $("bookmarklet").href = "javascript:(function(){window.open('" + base + "?url='+encodeURIComponent(location.href),'_blank')})();";
+  $("bookmarklet").href = "javascript:(function(){var w=480,h=Math.min(780,screen.availHeight-60),l=(window.screenX||0)+Math.max(0,(window.outerWidth||w)-w-24),t=(window.screenY||0)+70;window.open('" + base + "?compact=1&url='+encodeURIComponent(location.href),'pniya','popup=yes,width='+w+',height='+h+',left='+l+',top='+t)})();";
   $("bookmarklet").addEventListener("click", (e) => { e.preventDefault(); alert("יש לגרור את הכפתור אל סרגל הסימניות (ולא ללחוץ עליו)."); });
 
   // Companies (remember the choice on this device only)
