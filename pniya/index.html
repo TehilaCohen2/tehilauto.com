@@ -173,7 +173,7 @@ footer a:hover{text-decoration:underline}
 
     <div id="results" hidden tabindex="-1" aria-live="polite">
       <h3>הטיוטה מוכנה</h3>
-      <p>לחיצה על הכפתור פותחת את הטיוטה לכל חברה. המייל יוצא רק אחרי לחיצה על "שליחה" בתוך הטיוטה.</p>
+      <p id="resultsNote"></p>
       <div id="coRows"></div>
       <details class="preview">
         <summary>הצצה לנוסח המייל</summary>
@@ -341,9 +341,16 @@ footer a:hover{text-decoration:underline}
       a.addEventListener("click", () => { done.textContent = "✓ נפתחה, נשאר ללחוץ שליחה"; });
       row.append(name, a, done); rows.appendChild(row);
     });
+    $("resultsNote").textContent = cos.length > 1
+      ? "הטיוטה ל" + cos[0].name + " נפתחה בלשונית חדשה. לשאר החברות יש כפתור משלהן כאן למטה. המייל יוצא רק אחרי לחיצה על \"שליחה\" בתוך כל טיוטה."
+      : "הטיוטה נפתחה בלשונית חדשה. המייל יוצא רק אחרי לחיצה על \"שליחה\" בתוך הטיוטה. אם היא לא נפתחה, אפשר ללחוץ כאן:";
     $("previewText").textContent = "אל: " + cos.flatMap((c) => c.to).join(", ") + "\nנושא: " + subject + "\n\n" + body;
     $("results").hidden = false;
-    $("results").focus();
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("results").focus({ preventScroll: true });
+    // Open the first draft right away; any other companies get their own button.
+    const first = rows.querySelector("a");
+    if (first) first.click();
   });
 
   $("copy").addEventListener("click", async () => {
