@@ -168,7 +168,7 @@ footer a:hover{text-decoration:underline}
       </fieldset>
 
       <button type="submit" id="go" class="btn btn-gold">הכנת טיוטה</button>
-      <p class="note">שום דבר לא נשלח אוטומטית. המייל יוצא רק אחרי לחיצה על "שליחה" בתיבת המייל.</p>
+      <p class="note">נפתחת טיוטה אחת לכל החברות שנבחרו, בעותק מוסתר. שום דבר לא נשלח לבד: המייל יוצא רק אחרי לחיצה על "שליחה".</p>
     </form>
 
     <div id="results" hidden tabindex="-1" aria-live="polite">
@@ -301,8 +301,8 @@ footer a:hover{text-decoration:underline}
     return { subject, body: lines.join("\n") };
   }
   const enc = encodeURIComponent;
-  const gmailUrl = (to, s, b) => "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to.join(",")) + "&su=" + enc(s) + "&body=" + enc(b);
-  const mailtoUrl = (to, s, b) => "mailto:" + to.join(",") + "?subject=" + enc(s) + "&body=" + enc(b);
+  const gmailUrl = (bcc, s, b) => "https://mail.google.com/mail/?view=cm&fs=1&bcc=" + enc(bcc.join(",")) + "&su=" + enc(s) + "&body=" + enc(b);
+  const mailtoUrl = (bcc, s, b) => "mailto:?bcc=" + bcc.join(",") + "&subject=" + enc(s) + "&body=" + enc(b);
 
   $("form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -328,29 +328,34 @@ footer a:hover{text-decoration:underline}
 
     const { subject, body } = buildEmail(good, desc);
     const via = document.querySelector('input[name="via"]:checked').value;
+    // One email to all chosen companies, every address in BCC.
+    const bcc = cos.flatMap((c) => c.to);
+    const href = via === "gmail" ? gmailUrl(bcc, subject, body) : mailtoUrl(bcc, subject, body);
+    const open = () => {
+      if (via === "gmail") {
+        const w = 720, h = 680;
+        const l = Math.max(0, (window.screenX || 0) + ((window.outerWidth || w) - w) / 2);
+        const win = window.open(href, "pniya-gmail", "popup=yes,width=" + w + ",height=" + h + ",left=" + l + ",top=60");
+        if (!win) window.open(href, "_blank");
+      } else {
+        location.href = href;
+      }
+    };
     const rows = $("coRows"); rows.innerHTML = "";
-    cos.forEach((c) => {
-      const row = document.createElement("div"); row.className = "co-row";
-      const name = document.createElement("strong"); name.textContent = c.name;
-      const a = document.createElement("a");
-      a.className = "btn btn-gold";
-      a.href = via === "gmail" ? gmailUrl(c.to, subject, body) : mailtoUrl(c.to, subject, body);
-      if (via === "gmail") { a.target = "_blank"; a.rel = "noopener"; }
-      a.textContent = "פתיחת הטיוטה ל" + c.name;
-      const done = document.createElement("span"); done.className = "done";
-      a.addEventListener("click", () => { done.textContent = "✓ נפתחה, נשאר ללחוץ שליחה"; });
-      row.append(name, a, done); rows.appendChild(row);
-    });
-    $("resultsNote").textContent = cos.length > 1
-      ? "הטיוטה ל" + cos[0].name + " נפתחה בלשונית חדשה. לשאר החברות יש כפתור משלהן כאן למטה. המייל יוצא רק אחרי לחיצה על \"שליחה\" בתוך כל טיוטה."
-      : "הטיוטה נפתחה בלשונית חדשה. המייל יוצא רק אחרי לחיצה על \"שליחה\" בתוך הטיוטה. אם היא לא נפתחה, אפשר ללחוץ כאן:";
-    $("previewText").textContent = "אל: " + cos.flatMap((c) => c.to).join(", ") + "\nנושא: " + subject + "\n\n" + body;
+    const row = document.createElement("div"); row.className = "co-row";
+    const again = document.createElement("button");
+    again.type = "button"; again.className = "btn btn-line"; again.textContent = "פתיחת הטיוטה שוב";
+    again.addEventListener("click", open);
+    row.appendChild(again); rows.appendChild(row);
+
+    const names = cos.map((c) => c.name);
+    const list = names.length > 1 ? names.slice(0, -1).join(", ") + " ו" + names[names.length - 1] : names[0];
+    $("resultsNote").textContent = "נפתחה טיוטה אחת ל" + list + ", כל הכתובות בעותק מוסתר. המייל יוצא רק אחרי לחיצה על \"שליחה\". אם החלונית לא נפתחה:";
+    $("previewText").textContent = "עותק מוסתר: " + bcc.join(", ") + "\nנושא: " + subject + "\n\n" + body;
     $("results").hidden = false;
     $("results").scrollIntoView({ behavior: "smooth", block: "start" });
     $("results").focus({ preventScroll: true });
-    // Open the first draft right away; any other companies get their own button.
-    const first = rows.querySelector("a");
-    if (first) first.click();
+    open();
   });
 
   $("copy").addEventListener("click", async () => {
