@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בקשת פתיחה לחברות הסינון | tehilauto</title>
+<meta name="description" content="פנייה מסודרת לאתרוג, רימון ונתיב לפתיחת אתר, תמונה או סרטון חסומים, מהמייל האישי שלך, בחינם. כולל כפתור סימנייה ותוסף לכרום.">
+<link rel="canonical" href="https://tehilauto.com/pniya/">
+<meta property="og:title" content="בקשת פתיחה לחברות הסינון">
+<meta property="og:description" content="פנייה מוכנה לחברות הסינון לפתיחת אתר, תמונה או סרטון חסומים, מהמייל האישי שלך.">
+<meta property="og:image" content="https://tehilauto.com/pniya/shield.png">
+<meta property="og:url" content="https://tehilauto.com/pniya/">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" href="shield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9963A; --gold-dark:#8A6420; --gold-soft:#F3E6CC;
+  --cream:#FBF6EC; --card:#FFFFFF; --ink:#2B2418; --muted:#6B5F4D;
+  --line:#E6DAC3; --err:#B3261E; --ok:#2E6B2F;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Heebo",Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--cream)}
+a{color:var(--gold-dark)}
+:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px}
+.skip{position:absolute;right:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{right:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{text-align:center;padding:48px 0 28px}
+.hero img{width:76px;height:76px}
+.hero h1{font-size:clamp(28px,5vw,40px);font-weight:800;margin:10px 0 6px;line-height:1.2}
+.hero p{margin:0 auto;max-width:540px;color:var(--muted);font-size:17px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.badges span{background:var(--gold-soft);color:#5C4314;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(90,64,20,.06);margin-bottom:22px}
+.card h2{font-size:22px;margin:0 0 4px}
+.card .lead{margin:0 0 16px;color:var(--muted)}
+
+/* form */
+.field{margin-bottom:18px;border:0;padding:0}
+.label{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.hint{font-weight:400;font-size:14px;color:var(--muted)}
+textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus{outline:3px solid var(--gold-dark);outline-offset:0;border-color:transparent}
+#urls{font-size:15px}
+[aria-invalid="true"]{border-color:var(--err)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:500;user-select:none;min-height:44px;line-height:26px}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#1F1606;font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--gold-dark);outline-offset:2px}
+.err{margin:6px 0 0;color:var(--err);font-size:14px}
+.err:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:12px;cursor:pointer;text-decoration:none;min-height:48px;padding:10px 22px}
+.btn-gold{background:var(--gold);color:#1F1606}
+.btn-gold:hover{background:#B8862E}
+.btn-line{background:transparent;color:var(--gold-dark);border:2px solid var(--gold-dark)}
+.btn-line:hover{background:var(--gold-soft)}
+#go{width:100%;font-size:18px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+
+#results{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px}
+#results[hidden]{display:none}
+#results h3{margin:0 0 4px;font-size:18px}
+#results p{margin:0 0 12px;color:var(--muted)}
+.co-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.co-row:last-child{border-bottom:0}
+.co-row strong{min-width:70px;font-size:17px}
+.co-row .btn{min-height:42px;padding:6px 16px;font-size:15px}
+.co-row .done{color:var(--ok);font-weight:700;font-size:14px}
+
+details.preview{margin-top:14px}
+details.preview summary{cursor:pointer;font-weight:600;color:var(--gold-dark)}
+details.preview pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;background:var(--cream);border-radius:10px;padding:12px;margin:10px 0}
+
+/* install section */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.grid2 .card{margin-bottom:0;display:flex;flex-direction:column}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--gold-soft);color:#5C4314;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+ol.steps{margin:0 0 16px;padding:0 20px 0 0}
+ol.steps li{margin-bottom:12px}
+.bm{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1F1606;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 16px;cursor:grab;border:2px dashed #8A6420}
+.bm img{width:22px;height:22px}
+.bm-hint{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.mt-auto{margin-top:auto}
+
+/* mini illustrations */
+.ill{background:#F1F3F4;border:1px solid #DADCE0;border-radius:10px;padding:8px;margin:8px 0 2px;font-family:Arial,sans-serif;font-size:13px;direction:rtl}
+.ill .bar{background:#fff;border-radius:999px;padding:4px 12px;color:#202124;direction:ltr;text-align:left}
+.ill .row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:8px 10px;margin-top:6px;color:#202124}
+.ill .toggle{width:34px;height:18px;border-radius:999px;background:#1A73E8;position:relative;flex:none}
+.ill .toggle::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.ill .gbtn{border:1px solid #1A73E8;color:#1A73E8;border-radius:6px;padding:3px 10px;background:#fff}
+.ill .hl{box-shadow:0 0 0 3px var(--gold)}
+.ill .bmbar{display:flex;gap:6px;background:#fff;border-radius:6px;padding:5px 8px}
+.ill .bmbar span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:#F1F3F4}
+.ill .bmbar img{width:14px;height:14px}
+
+.privacy{display:flex;gap:14px;align-items:flex-start}
+.privacy img{width:40px;height:40px;flex:none}
+.privacy p{margin:0}
+
+bdi[dir="ltr"]{white-space:nowrap}
+footer{text-align:center;padding:10px 0 40px;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<a class="skip" href="#form-card">דילוג לטופס הפנייה</a>
+
+<header class="hero wrap">
+  <img src="shield.png" alt="" width="76" height="76">
+  <h1>בקשת פתיחה לחברות הסינון</h1>
+  <p>אתר, תמונה או סרטון חסומים? כאן מכינים פנייה מסודרת לחברת הסינון, והיא יוצאת מהמייל האישי שלך בלחיצה אחת.</p>
+  <div class="badges"><span>חינם</span><span>בלי הרשמה</span><span>שום מידע לא נשמר</span></div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">פנייה חדשה</h2>
+    <p class="lead">שלושה שדות, ויוצא מייל מוכן.</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="urls" class="label">מה לפתוח? <span class="hint">קישור אחד בכל שורה</span></label>
+        <textarea id="urls" rows="3" dir="ltr" spellcheck="false" required aria-describedby="urls-err" placeholder="https://"></textarea>
+        <p id="urls-err" class="err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="desc" class="label">מה יש בתוכן? <span class="hint">כמה שיותר פרטים, כך האישור מהיר יותר</span></label>
+        <textarea id="desc" rows="4" required aria-describedby="desc-err" placeholder="לדוגמה: אתר של עסק לעיצוב מטבחים. בגלריה תמונות של מטבחים שעוצבו, בלי אנשים. בעמוד הבית סרטון קצר שמציג את תהליך העבודה."></textarea>
+        <p id="desc-err" class="err" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">לאיזו חברת סינון לשלוח?</legend>
+        <div class="chips" id="companies"></div>
+        <p id="co-err" class="err" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">לשלוח דרך</legend>
+        <div class="chips">
+          <label><input type="radio" name="via" value="gmail" checked><span>Gmail</span></label>
+          <label><input type="radio" name="via" value="mailto"><span>אפליקציית המייל</span></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="go" class="btn btn-gold">הכנת המייל</button>
+      <p class="note">המייל נפתח מוכן. נשאר רק ללחוץ "שליחה".</p>
+    </form>
+
+    <div id="results" hidden tabindex="-1" aria-live="polite">
+      <h3>המייל מוכן</h3>
+      <p>לחיצה על הכפתור פותחת את המייל לכל חברה. אחרי שנפתח, נשאר ללחוץ "שליחה".</p>
+      <div id="coRows"></div>
+      <details class="preview">
+        <summary>הצצה לנוסח המייל</summary>
+        <pre id="previewText"></pre>
+        <button type="button" id="copy" class="btn btn-line">העתקת הנוסח</button>
+      </details>
+    </div>
+  </section>
+
+  <h2 style="font-size:24px;margin:34px 0 4px;text-align:center">שיהיה תמיד בהישג יד</h2>
+  <p style="text-align:center;color:var(--muted);margin:0 0 20px">כשנתקלים בעמוד חסום, לוחצים, והקישור כבר ממולא בטופס. אפשר לבחור אחת משתי דרכים:</p>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="bm-title">
+      <span class="tag">הכי פשוט · כל דפדפן במחשב</span>
+      <h2 id="bm-title">כפתור סימנייה</h2>
+      <p class="lead">בלי התקנה. גוררים פעם אחת, ומשתמשים תמיד.</p>
+      <ol class="steps">
+        <li>אם סרגל הסימניות לא מוצג: <bdi dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></bdi></li>
+        <li>לגרור את הכפתור הזהוב אל סרגל הסימניות:
+          <div style="margin-top:8px">
+            <a class="bm" id="bookmarklet" href="#" title="יש לגרור אותי לסרגל הסימניות"><img src="shield.png" alt="">בקשת פתיחה</a>
+            <span class="bm-hint">גרירה, לא לחיצה</span>
+          </div>
+        </li>
+        <li>בעמוד חסום, לוחצים על הסימנייה:
+          <div class="ill" aria-hidden="true">
+            <div class="bmbar"><span class="hl"><img src="shield.png" alt="">בקשת פתיחה</span><span>Gmail</span><span>YouTube</span></div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="ext-title">
+      <span class="tag">הכי מלא · <bdi>Chrome</bdi> ו־<bdi>Edge</bdi></span>
+      <h2 id="ext-title">תוסף לדפדפן</h2>
+      <p class="lead">כולל לחיצה ימנית על תמונה או סרטון חסומים בתוך עמוד.</p>
+      <ol class="steps">
+        <li>להוריד ולחלץ את הקובץ לתיקייה קבועה במחשב.</li>
+        <li>לפתוח בשורת הכתובת:
+          <div class="ill" aria-hidden="true"><div class="bar">chrome://extensions</div></div>
+          <span class="hint">ב־<bdi>Edge</bdi>: <bdi dir="ltr">edge://extensions</bdi></span>
+        </li>
+        <li>להפעיל את <b>מצב מפתח</b> (<bdi dir="ltr">Developer mode</bdi>):
+          <div class="ill" aria-hidden="true"><div class="row"><span>מצב מפתח</span><span class="toggle hl"></span></div></div>
+        </li>
+        <li>ללחוץ <b>טעינת פריט לא ארוז</b> (<bdi dir="ltr">Load unpacked</bdi>) ולבחור את התיקייה שחולצה:
+          <div class="ill" aria-hidden="true"><div class="row"><span class="gbtn hl">טעינת פריט לא ארוז</span><span></span></div></div>
+        </li>
+      </ol>
+      <a class="btn btn-gold mt-auto" href="pniya-tosaf.zip" download>הורדת התוסף (ZIP)</a>
+    </section>
+  </div>
+
+  <section class="card privacy" style="margin-top:22px" aria-labelledby="priv-title">
+    <img src="shield.png" alt="">
+    <div>
+      <h2 id="priv-title" style="font-size:18px">פרטיות</h2>
+      <p>הטופס לא שולח שום מידע לשום שרת, ולא שומר כלום. המייל נכתב בדפדפן שלך ונשלח מחשבון המייל שלך ישירות לחברת הסינון.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://tehilauto.com">נבנה באהבה ע"י האוטומציה שמאחורי ההצלחה</a>
+</footer>
+
+<script>
+(() => {
+  const COMPANIES = [
+    { id: "etrog", name: "אתרוג", to: ["contactus@etrog.net.il", "cyber@etrog.net.il"] },
+    { id: "rimon", name: "רימון", to: ["contactus@rimon.net.il"] },
+    { id: "nativ", name: "נתיב", to: ["info@enativ.com"] }
+  ];
+  const $ = (id) => document.getElementById(id);
+
+  // Bookmarklet: opens this page with the current page's address filled in.
+  const page = location.origin + location.pathname;
+  const base = /^https?:$/.test(location.protocol) ? page : "https://tehilauto.com/pniya/";
+  $("bookmarklet").href = "javascript:(function(){window.open('" + base + "?url='+encodeURIComponent(location.href),'_blank')})();";
+  $("bookmarklet").addEventListener("click", (e) => { e.preventDefault(); alert("יש לגרור את הכפתור אל סרגל הסימניות (ולא ללחוץ עליו)."); });
+
+  // Companies (remember the choice on this device only)
+  const box = $("companies");
+  COMPANIES.forEach((c) => {
+    const l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox" name="co" value="' + c.id + '"><span>' + c.name + "</span>";
+    box.appendChild(l);
+  });
+  try {
+    (JSON.parse(localStorage.getItem("pniya-cos") || "[]")).forEach((id) => {
+      const i = box.querySelector('input[value="' + id + '"]'); if (i) i.checked = true;
+    });
+  } catch (e) {}
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("url")) $("urls").value = params.get("url");
+
+  const checked = () => {
+    const ids = [...document.querySelectorAll('input[name="co"]:checked')].map((i) => i.value);
+    return COMPANIES.filter((c) => ids.includes(c.id));
+  };
+
+  function parseUrls() {
+    const lines = $("urls").value.split(/\s*\n\s*/).map((s) => s.trim()).filter(Boolean);
+    const good = [], bad = [];
+    for (let line of lines) {
+      if (!/^[a-z]+:\/\//i.test(line) && /^[\w-]+(\.[\w-]+)+/.test(line)) line = "https://" + line;
+      try {
+        const u = new URL(line);
+        if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) throw 0;
+        good.push(u.href);
+      } catch (e) { bad.push(line); }
+    }
+    return { good, bad };
+  }
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
+
+  function buildEmail(urls, desc) {
+    const hosts = [...new Set(urls.map(hostOf))];
+    const subject = "בקשה לבדיקה ופתיחה: " + hosts[0] + (hosts.length > 1 ? " ועוד " + (hosts.length - 1) : "");
+    const lines = ["שלום רב,", ""];
+    lines.push(urls.length > 1 ? "אבקש לבדוק ולפתוח את הקישורים הבאים:" : "אבקש לבדוק ולפתוח את הקישור הבא:");
+    lines.push(...urls, "", "תיאור התוכן:", desc, "", "תודה רבה על הטיפול.");
+    return { subject, body: lines.join("\n") };
+  }
+  const enc = encodeURIComponent;
+  const gmailUrl = (to, s, b) => "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to.join(",")) + "&su=" + enc(s) + "&body=" + enc(b);
+  const mailtoUrl = (to, s, b) => "mailto:" + to.join(",") + "?subject=" + enc(s) + "&body=" + enc(b);
+
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const { good, bad } = parseUrls();
+    const urlErr = !good.length && !bad.length ? "צריך להדביק לפחות קישור אחד." : bad.length ? "הקישור הזה לא נראה תקין: " + bad[0] : "";
+    $("urls-err").textContent = urlErr;
+    $("urls").setAttribute("aria-invalid", urlErr ? "true" : "false");
+
+    const desc = $("desc").value.trim();
+    const descErr = !desc ? "חובה לכתוב מה יש בתוכן. כמה שיותר פרטים, כך האישור מהיר יותר."
+      : desc.split(/\s+/).length < 4 ? "כדאי להרחיב עוד קצת: לפחות משפט אחד שמתאר מה יש בקישור." : "";
+    $("desc-err").textContent = descErr;
+    $("desc").setAttribute("aria-invalid", descErr ? "true" : "false");
+
+    const cos = checked();
+    $("co-err").textContent = cos.length ? "" : "צריך לבחור לפחות חברת סינון אחת.";
+
+    if (urlErr) return $("urls").focus();
+    if (descErr) return $("desc").focus();
+    if (!cos.length) return box.querySelector("input").focus();
+
+    try { localStorage.setItem("pniya-cos", JSON.stringify(cos.map((c) => c.id))); } catch (e) {}
+
+    const { subject, body } = buildEmail(good, desc);
+    const via = document.querySelector('input[name="via"]:checked').value;
+    const rows = $("coRows"); rows.innerHTML = "";
+    cos.forEach((c) => {
+      const row = document.createElement("div"); row.className = "co-row";
+      const name = document.createElement("strong"); name.textContent = c.name;
+      const a = document.createElement("a");
+      a.className = "btn btn-gold";
+      a.href = via === "gmail" ? gmailUrl(c.to, subject, body) : mailtoUrl(c.to, subject, body);
+      if (via === "gmail") { a.target = "_blank"; a.rel = "noopener"; }
+      a.textContent = "פתיחת המייל ל" + c.name;
+      const done = document.createElement("span"); done.className = "done";
+      a.addEventListener("click", () => { done.textContent = "✓ נפתח"; });
+      row.append(name, a, done); rows.appendChild(row);
+    });
+    $("previewText").textContent = "אל: " + cos.flatMap((c) => c.to).join(", ") + "\nנושא: " + subject + "\n\n" + body;
+    $("results").hidden = false;
+    $("results").focus();
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("previewText").textContent);
+      $("copy").textContent = "הועתק ✓";
+      setTimeout(() => ($("copy").textContent = "העתקת הנוסח"), 1800);
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
