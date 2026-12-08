@@ -30,6 +30,20 @@ a{color:var(--gold-dark)}
 .skip{position:absolute;right:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}
 .skip:focus{right:16px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wrap.wide{max-width:1080px}
+/* desktop: form on the left, bookmark column on the right (RTL: first column = right) */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-areas:"side form";gap:26px;align-items:start}
+#form-card{grid-area:form;margin-bottom:0}
+.side{grid-area:side}
+.side-title{font-size:22px;margin:0 0 4px;text-align:center}
+.side-lead{text-align:center;color:var(--muted);margin:0 0 16px;font-size:15px}
+.side .card{margin-bottom:0}
+.privacy{max-width:760px;margin:26px auto 22px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"form" "side"}
+  .side{margin-top:12px}
+}
+.compact .layout{display:block}
 
 /* hero */
 .hero{text-align:center;padding:48px 0 28px}
@@ -135,7 +149,8 @@ footer a:hover{text-decoration:underline}
   <div class="badges"><span>חינם</span><span>בלי הרשמה</span><span>שום מידע לא נשמר</span></div>
 </header>
 
-<main class="wrap">
+<main class="wrap wide">
+ <div class="layout">
   <section class="card" id="form-card" aria-labelledby="form-title">
     <h2 id="form-title">פנייה חדשה</h2>
     <p class="lead">שלושה שדות, ונפתחת טיוטה מוכנה לשליחה.</p>
@@ -183,8 +198,9 @@ footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <h2 class="full-only" style="font-size:24px;margin:34px 0 4px;text-align:center">שיהיה תמיד בהישג יד</h2>
-  <p class="full-only" style="text-align:center;color:var(--muted);margin:0 0 20px">כשנתקלים בעמוד חסום, לוחצים, ונפתח חלון קטן עם הטופס והקישור כבר ממולא.</p>
+  <aside class="side full-only" aria-labelledby="side-title">
+  <h2 id="side-title" class="side-title">שיהיה תמיד בהישג יד</h2>
+  <p class="side-lead">כשנתקלים בעמוד חסום, לוחצים, ונפתח חלון קטן עם הטופס והקישור כבר ממולא.</p>
 
   <div class="full-only">
     <section class="card" aria-labelledby="bm-title">
@@ -207,8 +223,10 @@ footer a:hover{text-decoration:underline}
       </ol>
     </section>
   </div>
+  </aside>
+ </div>
 
-  <section class="card privacy full-only" style="margin-top:22px" aria-labelledby="priv-title">
+  <section class="card privacy full-only" aria-labelledby="priv-title">
     <img src="shield.png" alt="">
     <div>
       <h2 id="priv-title" style="font-size:18px">פרטיות</h2>
