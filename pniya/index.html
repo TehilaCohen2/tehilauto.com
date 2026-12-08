@@ -268,6 +268,10 @@ footer a:hover{text-decoration:underline}
     });
   } catch (e) {}
 
+  // Visit counter: one ping per visit and per draft. No cookies, no personal data, nothing from the form.
+  const ping = (data) => { try { navigator.sendBeacon("https://stats.tehilauto.com/hit", JSON.stringify(data)); } catch (e) {} };
+  ping({ k: "view", from: /[?&]compact=1/.test(location.search) ? "bookmark" : (/[?&]url=/.test(location.search) ? "link" : "direct") });
+
   const params = new URLSearchParams(location.search);
   if (params.get("url")) $("urls").value = params.get("url");
 
@@ -324,6 +328,7 @@ footer a:hover{text-decoration:underline}
     if (!cos.length) return box.querySelector("input").focus();
 
     try { localStorage.setItem("pniya-cos", JSON.stringify(cos.map((c) => c.id))); } catch (e) {}
+    ping({ k: "draft", cos: cos.map((c) => c.id), via: document.querySelector('input[name="via"]:checked').value });
 
     const { subject, body } = buildEmail(good, desc);
     const via = document.querySelector('input[name="via"]:checked').value;
