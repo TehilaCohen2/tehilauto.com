@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלון קצר לבעלי עסקים | tehilauto</title>
+<meta name="description" content="3 דקות, בלי התחייבות. עוזר לי להתאים את התוכן למה שאתם באמת עוברים בעסק.">
+<meta property="og:title" content="מה הכי גוזל לכם זמן בעסק?">
+<meta property="og:description" content="שאלון של 3 דקות לבעלי עסקים. בלי מכירה ובלי התחייבות.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tehilauto.com/survey/">
+<meta property="og:image" content="https://tehilauto.com/assets/img/og-image.png">
+<meta property="og:image:width" content="548">
+<meta property="og:image:height" content="519">
+<link rel="canonical" href="https://tehilauto.com/survey/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161616; --ink-2:#3a3732; --muted:#7a746b;
+    --gold:#C9963A; --gold-d:#a87a26; --gold-l:#f3e6cc;
+    --cream:#faf6ef; --cream-2:#f1e9dc; --line:#e6dccb; --white:#fff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;font-size:17px;line-height:1.55}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  .top{background:var(--white);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;text-decoration:none}
+  .brand img{height:56px;width:auto;display:block}
+  .step-count{font-size:14px;color:var(--muted);font-weight:500}
+  .bar{height:5px;background:var(--cream-2)}
+  .foot{display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--muted);text-decoration:none}
+  .foot b{color:var(--gold-d);font-weight:700}
+  .foot:hover{color:var(--ink)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e2b968);transition:width .45s ease}
+  main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:28px 18px 150px}
+  .screen{display:none;animation:in .4s ease}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .eyebrow{display:inline-block;background:var(--gold-l);color:var(--gold-d);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+  h1{font-family:"Secular One","Heebo",sans-serif;font-weight:400;font-size:34px;line-height:1.2;margin-bottom:14px}
+  h2{font-family:"Secular One","Heebo",sans-serif;font-weight:400;font-size:26px;line-height:1.25;margin-bottom:6px}
+  h1[tabindex],h2[tabindex]{outline:none}
+  .lead{font-size:18px;color:var(--ink-2);margin-bottom:18px}
+  .sub{color:var(--muted);margin-bottom:22px}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#1f1d1a 0%,#161616 60%,#2a2216 100%);color:var(--cream);border-radius:24px;padding:26px 22px 24px;margin-bottom:18px;box-shadow:0 18px 40px -18px rgba(22,22,22,.55)}
+  .hero h1{color:#fff;margin:14px 0 16px;font-size:34px}
+  .hero h1 em{font-style:normal;color:var(--gold);position:relative}
+  .hero h1 em::after{content:"";position:absolute;right:0;left:0;bottom:-2px;height:3px;border-radius:2px;background:var(--gold);transform-origin:right;animation:line 1s .6s ease both}
+  .hex{position:absolute;left:-46px;top:-40px;width:190px;height:190px;opacity:.28;animation:spin 40s linear infinite}
+  .eyebrow-d{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,150,58,.55);color:#e2b968;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;position:relative}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#e2b968;box-shadow:0 0 0 0 rgba(226,185,104,.7);animation:pulse 1.8s infinite}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+  .chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#efe6d6;font-size:14px;padding:6px 12px;border-radius:99px}
+  .why{color:var(--ink-2);font-size:17px;margin:0 2px 4px}
+  .perks li div{flex:1}
+  .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+  .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,185,104,.7)}70%{box-shadow:0 0 0 9px rgba(226,185,104,0)}100%{box-shadow:0 0 0 0 rgba(226,185,104,0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .top{box-shadow:0 2px 12px rgba(22,22,22,.05)}
+  .me{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:6px 0 20px}
+  .me .me-h{font-size:22px;margin-bottom:10px}
+  .me p{color:var(--ink-2);margin-bottom:10px}
+  .believe-t{font-weight:700;color:var(--gold-d);margin:16px 0 8px}
+  .believe{list-style:none;display:grid;gap:8px}
+  .believe li{padding-right:22px;position:relative}
+  .believe li::before{content:"◆";position:absolute;right:0;top:1px;color:var(--gold);font-size:13px}
+  .perks{list-style:none;display:grid;gap:10px;margin:22px 0 28px}
+  .perks li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+  .perks li span{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:800;flex:none}
+  .q{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .q.err{border-color:#c0533a;box-shadow:0 0 0 3px rgba(192,83,58,.12)}
+  .q legend,.q .qt{font-weight:700;font-size:18px;margin-bottom:4px;display:block;padding:0}
+  .q fieldset{border:0}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:12px;display:block}
+  .opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .opt label{position:relative;cursor:pointer}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt span{display:inline-block;padding:10px 15px;border:1.5px solid var(--line);border-radius:99px;background:var(--cream);font-size:16px;transition:.15s;user-select:none}
+  .opt label:hover span{border-color:var(--gold)}
+  .opt input:checked+span{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .opt input:checked+span::before{content:"✓ ";color:var(--gold);font-weight:800}
+  .opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+  .rate{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:8px}
+  .rate th{font-size:13px;font-weight:500;color:var(--muted);padding:0 2px 4px;text-align:center}
+  .rate th:first-child{text-align:right}
+  .rate td{text-align:center;background:var(--cream);padding:8px 2px}
+  .rate td:first-child{text-align:right;padding-right:12px;border-radius:0 12px 12px 0;font-weight:500}
+  .rate td:last-child{border-radius:12px 0 0 12px}
+  .rate input{appearance:none;width:22px;height:22px;border:2px solid #cbbfa9;border-radius:50%;background:#fff;cursor:pointer;transition:.15s;vertical-align:middle}
+  .rate input:checked{border-color:var(--ink);background:radial-gradient(circle,var(--gold) 0 45%,var(--ink) 47%)}
+  .rate input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  textarea,input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);margin-top:8px;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus,input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus{outline:none;border-color:var(--gold);background:#fff}
+  .other{display:none}
+  .other.show{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin-top:12px}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--ink);flex:none}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(250,246,239,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 18px}
+  .nav .in{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;transition:.15s}
+  .btn.pri{background:var(--ink);color:var(--white);flex:1}
+  .btn.pri:hover{background:#000}
+  .btn.pri b{color:var(--gold)}
+  .btn.sec{background:transparent;color:var(--ink-2);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .errmsg{color:#a8432e;font-size:14px;font-weight:500;margin-top:8px;display:none}
+  .q.err .errmsg{display:block}
+  .done{text-align:center;padding-top:20px}
+  .done .badge{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--gold);font-size:40px}
+  .share{display:grid;gap:10px;max-width:420px;margin:22px auto 0}
+  .share a,.share button{display:block;text-align:center;text-decoration:none}
+  .wa{background:#1f9e52;color:#fff}
+  .note{font-size:13px;color:var(--muted);margin-top:26px}
+  .sec-head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+  .sec-icon{width:52px;height:52px;border-radius:16px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:26px;flex:none}
+  @media (max-width:520px){
+    h1{font-size:28px} h2{font-size:23px}
+    .rate th{font-size:11px} .rate td:first-child{font-size:14px;padding-right:8px}
+    .rate input{width:20px;height:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://tehilauto.com" target="_blank" rel="noopener" aria-label="tehilauto, מעבר לאתר"><img src="data:image/png;base64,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" alt="הלוגו של תהילה"></a>
+  <div class="step-count" id="stepCount" aria-live="polite"></div>
+</header>
+<div class="bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barFill"></i></div>
+
+<main>
+<form id="f" novalidate>
+
+  <!-- 0. פתיחה -->
+  <section class="screen on" data-step="0">
+    <div class="hero rise">
+      <svg class="hex" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#C9963A" stroke-width="2"><path d="M100 10 178 55v90l-78 45-78-45V55z"/><path d="M100 38 154 69v62l-54 31-54-31V69z" opacity=".6"/></g></svg>
+      <span class="eyebrow-d"><i class="pulse"></i>3 דקות · בלי התחייבות</span>
+      <h1>מה הכי גוזל לכם <em>זמן</em> בעסק?</h1>
+      <div class="chips"><span>שיווק</span><span>גבייה</span><span>ניהול לקוחות</span></div>
+    </div>
+    <div class="me rise d1">
+      <h2 class="me-h">נעים להכיר, אני תהילה כהן 👋</h2>
+      <p>אני עוזרת לבעלי עסקים קטנים להפוך את העומס היומיומי לתהליכים שעובדים לבד – עם בוטים לוואטסאפ, אוטומציות חכמות ומערכות מסודרות לניהול פניות והזמנות.</p>
+      <p>אני מכירה מקרוב את התחושה של להחזיק עסק לבד: לענות להודעות תוך כדי תנועה, לרדוף אחרי תשלומים, ולנסות לא להפיל אף לקוח בין הכיסאות. המטרה שלי היא להחזיר לכם נשימה, סדר ושקט תפעולי.</p>
+      <div class="believe-t">העקרונות שמובילים אותי</div>
+      <ul class="believe">
+        <li><b>העסק צריך לעבוד בשבילכם</b> – לא אתם עבדים שלו.</li>
+        <li><b>טכנולוגיה טובה לא מרגישים</b> – היא פשוט סוגרת פינות ברקע.</li>
+        <li><b>קודם מבינים, אחר כך בונים</b> – לא כל דבר צריך אוטומציה; קודם מאתרים איפה באמת בורח זמן וכסף.</li>
+      </ul>
+    </div>
+    <p class="why rise d2">בדיוק בשביל זה בניתי את השאלון הקצר הזה: לשמוע מה באמת שוחק אתכם ביום-יום, כדי לבנות הדרכות ופתרונות שפוגעים בול. בלי שיחות מכירה, בלי לחץ.</p>
+    <ul class="perks rise d3">
+      <li><span>1</span><div><b>מהיר וקליל</b> – שאלות סגורות, רק לבחור את מה שהכי מדויק לכם.</div></li>
+      <li><span>2</span><div><b>ממוקד בתכלס</b> – שיווק, גבייה וניהול לקוחות.</div></li>
+      <li><span>3</span><div><b>לגמרי בקצב שלכם</b> – בסוף אפשר להשאיר פרטים, אבל ממש לא חובה.</div></li>
+    </ul>
+  </section>
+
+  <!-- 1. העסק -->
+  <section class="screen" data-step="1">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">◆</div><div><h2>קצת על העסק</h2><p class="sub" style="margin:0">כדי שאבין את התשובות בהקשר הנכון</p></div></div>
+    <div class="q" data-q="biz_type" data-req><span class="qt">באיזה תחום העסק?</span>
+      <div class="opt" data-type="radio" data-other="biz_type_other">
+        <label><input type="radio" name="biz_type" value="טיפול / אימון / ייעוץ"><span>טיפול / אימון / ייעוץ</span></label>
+        <label><input type="radio" name="biz_type" value="מזון ואפייה"><span>מזון ואפייה</span></label>
+        <label><input type="radio" name="biz_type" value="מוצרים / חנות"><span>מוצרים / חנות</span></label>
+        <label><input type="radio" name="biz_type" value="יופי וטיפוח"><span>יופי וטיפוח</span></label>
+        <label><input type="radio" name="biz_type" value="עיצוב / צילום / תוכן"><span>עיצוב / צילום / תוכן</span></label>
+        <label><input type="radio" name="biz_type" value="שירותי משרד והנהלת חשבונות"><span>שירותי משרד והנה"ח</span></label>
+        <label><input type="radio" name="biz_type" value="אחר"><span>אחר</span></label>
+      </div>
+      <input type="text" class="other" id="biz_type_other" name="biz_type_other" placeholder="מה התחום?" aria-label="תחום אחר">
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="team" data-req><span class="qt">מי עושה את העבודה בעסק?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="team" value="רק אני"><span>רק אני</span></label>
+        <label><input type="radio" name="team" value="אני ועוד עזרה חלקית"><span>אני ועוד עזרה חלקית</span></label>
+        <label><input type="radio" name="team" value="יש לי צוות קבוע"><span>יש לי צוות קבוע</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="age" data-req><span class="qt">כמה זמן העסק פעיל?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="age" value="פחות משנה"><span>פחות משנה</span></label>
+        <label><input type="radio" name="age" value="שנה עד 3"><span>שנה עד 3</span></label>
+        <label><input type="radio" name="age" value="יותר מ-3 שנים"><span>יותר מ-3 שנים</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+  </section>
+
+  <!-- 2. שיווק -->
+  <section class="screen" data-step="2">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">✦</div><div><h2>שיווק</h2><p class="sub" style="margin:0">החלק שאף פעם לא נגמר</p></div></div>
+    <div class="q" data-q="mkt_freq" data-req><span class="qt">כמה פעמים אתם מפרסמים משהו על העסק?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="mkt_freq" value="כל יום"><span>כל יום</span></label>
+        <label><input type="radio" name="mkt_freq" value="כמה פעמים בשבוע"><span>כמה פעמים בשבוע</span></label>
+        <label><input type="radio" name="mkt_freq" value="פעם בשבוע"><span>פעם בשבוע</span></label>
+        <label><input type="radio" name="mkt_freq" value="רק כשנזכרים"><span>רק כשנזכרים 🙈</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="mkt_where" data-req><span class="qt">איפה אתם מפרסמים?</span><span class="hint">אפשר לבחור כמה</span>
+      <div class="opt" data-type="checkbox">
+        <label><input type="checkbox" name="mkt_where" value="קבוצות וואטסאפ"><span>קבוצות וואטסאפ</span></label>
+        <label><input type="checkbox" name="mkt_where" value="סטטוס"><span>סטטוס</span></label>
+        <label><input type="checkbox" name="mkt_where" value="רשימת תפוצה בוואטסאפ"><span>רשימת תפוצה בוואטסאפ</span></label>
+        <label><input type="checkbox" name="mkt_where" value="מייל"><span>מייל</span></label>
+        <label><input type="checkbox" name="mkt_where" value="אינסטגרם / פייסבוק"><span>אינסטגרם / פייסבוק</span></label>
+        <label><input type="checkbox" name="mkt_where" value="אתר / גוגל"><span>אתר / גוגל</span></label>
+        <label><input type="checkbox" name="mkt_where" value="רק מפה לאוזן"><span>רק מפה לאוזן</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור לפחות אפשרות אחת</div>
+    </div>
+    <div class="q" data-q="mkt_hours" data-req><span class="qt">כמה זמן בשבוע הולך לכם על שיווק?</span><span class="hint">כולל לחשוב מה להעלות, להכין ולפרסם</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="mkt_hours" value="פחות משעה"><span>פחות משעה</span></label>
+        <label><input type="radio" name="mkt_hours" value="1-3 שעות"><span>1-3 שעות</span></label>
+        <label><input type="radio" name="mkt_hours" value="3-6 שעות"><span>3-6 שעות</span></label>
+        <label><input type="radio" name="mkt_hours" value="יותר מ-6 שעות"><span>יותר מ-6 שעות</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="mkt_hard" data-req><span class="qt">מה הכי קשה לכם בשיווק?</span><span class="hint">עד שלוש תשובות</span>
+      <div class="opt" data-type="checkbox" data-max="3">
+        <label><input type="checkbox" name="mkt_hard" value="להחליט מה לפרסם"><span>להחליט מה לפרסם</span></label>
+        <label><input type="checkbox" name="mkt_hard" value="להכין תמונות וסרטונים"><span>להכין תמונות וסרטונים</span></label>
+        <label><input type="checkbox" name="mkt_hard" value="לזכור מה כבר עלה ואיפה"><span>לזכור מה כבר עלה ואיפה</span></label>
+        <label><input type="checkbox" name="mkt_hard" value="להתמיד"><span>להתמיד</span></label>
+        <label><input type="checkbox" name="mkt_hard" value="לדעת מה עובד ומה לא"><span>לדעת מה עובד ומה לא</span></label>
+        <label><input type="checkbox" name="mkt_hard" value="לחזור למי שהגיבו"><span>לחזור למי שהגיבו</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור לפחות אפשרות אחת</div>
+    </div>
+  </section>
+
+  <!-- 3. גבייה -->
+  <section class="screen" data-step="3">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">₪</div><div><h2>גבייה ותשלומים</h2><p class="sub" style="margin:0">החלק שהכי לא נעים לדבר עליו</p></div></div>
+    <div class="q" data-q="pay_how" data-req><span class="qt">איך הלקוחות משלמים לכם?</span><span class="hint">אפשר לבחור כמה</span>
+      <div class="opt" data-type="checkbox">
+        <label><input type="checkbox" name="pay_how" value="העברה בנקאית"><span>העברה בנקאית</span></label>
+        <label><input type="checkbox" name="pay_how" value="ביט / פייבוקס"><span>ביט / פייבוקס</span></label>
+        <label><input type="checkbox" name="pay_how" value="אשראי"><span>אשראי</span></label>
+        <label><input type="checkbox" name="pay_how" value="מזומן / צ׳ק"><span>מזומן / צ׳ק</span></label>
+        <label><input type="checkbox" name="pay_how" value="הוראת קבע"><span>הוראת קבע</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור לפחות אפשרות אחת</div>
+    </div>
+    <div class="q" data-q="pay_know" data-req><span class="qt">איך אתם יודעים שתשלום באמת נכנס?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="pay_know" value="בדיקה בחשבון הבנק"><span>בדיקה בחשבון הבנק</span></label>
+        <label><input type="radio" name="pay_know" value="צילום מסך מהלקוח"><span>צילום מסך מהלקוח</span></label>
+        <label><input type="radio" name="pay_know" value="התראה אוטומטית"><span>התראה אוטומטית</span></label>
+        <label><input type="radio" name="pay_know" value="עדכון מרואה החשבון"><span>עדכון מרואה החשבון</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="pay_check" data-req><span class="qt">כמה פעמים בשבוע אתם נכנסים לבדוק אם הגיעה העברה?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="pay_check" value="כמעט אף פעם"><span>כמעט אף פעם</span></label>
+        <label><input type="radio" name="pay_check" value="1-2"><span>1-2</span></label>
+        <label><input type="radio" name="pay_check" value="3-5"><span>3-5</span></label>
+        <label><input type="radio" name="pay_check" value="כל יום, לפעמים יותר"><span>כל יום, לפעמים יותר</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="pay_chase" data-req><span class="qt">כמה אתם צריכים לרדוף אחרי תשלומים?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="pay_chase" value="כמעט אף פעם"><span>כמעט אף פעם</span></label>
+        <label><input type="radio" name="pay_chase" value="לפעמים"><span>לפעמים</span></label>
+        <label><input type="radio" name="pay_chase" value="הרבה"><span>הרבה</span></label>
+        <label><input type="radio" name="pay_chase" value="זה החלק הכי שוחק בעסק"><span>זה החלק הכי שוחק בעסק</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="invoice" data-req><span class="qt">איך יוצאות אצלכם חשבוניות וקבלות?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="invoice" value="ידנית, אחרי כל תשלום"><span>ידנית, אחרי כל תשלום</span></label>
+        <label><input type="radio" name="invoice" value="מרוכז בסוף החודש"><span>מרוכז בסוף החודש</span></label>
+        <label><input type="radio" name="invoice" value="יוצאות אוטומטית"><span>יוצאות אוטומטית</span></label>
+        <label><input type="radio" name="invoice" value="לפעמים זה נשכח"><span>לפעמים זה נשכח</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+  </section>
+
+  <!-- 4. לקוחות -->
+  <section class="screen" data-step="4">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">☏</div><div><h2>פניות ולקוחות</h2><p class="sub" style="margin:0">מהרגע שמישהי מתעניינת ועד שהיא לקוחה</p></div></div>
+    <div class="q" data-q="lead_from" data-req><span class="qt">מאיפה מגיעות אליכם פניות?</span><span class="hint">אפשר לבחור כמה</span>
+      <div class="opt" data-type="checkbox">
+        <label><input type="checkbox" name="lead_from" value="וואטסאפ"><span>וואטסאפ</span></label>
+        <label><input type="checkbox" name="lead_from" value="טלפון"><span>טלפון</span></label>
+        <label><input type="checkbox" name="lead_from" value="טופס באתר"><span>טופס באתר</span></label>
+        <label><input type="checkbox" name="lead_from" value="אינסטגרם / פייסבוק"><span>אינסטגרם / פייסבוק</span></label>
+        <label><input type="checkbox" name="lead_from" value="מייל"><span>מייל</span></label>
+        <label><input type="checkbox" name="lead_from" value="המלצות"><span>המלצות</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור לפחות אפשרות אחת</div>
+    </div>
+    <div class="q" data-q="lead_reply" data-req><span class="qt">תוך כמה זמן אתם בדרך כלל עונים לפנייה חדשה?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="lead_reply" value="תוך כמה דקות"><span>תוך כמה דקות</span></label>
+        <label><input type="radio" name="lead_reply" value="תוך כמה שעות"><span>תוך כמה שעות</span></label>
+        <label><input type="radio" name="lead_reply" value="למחרת"><span>למחרת</span></label>
+        <label><input type="radio" name="lead_reply" value="תלוי בעומס, לפעמים נשכח"><span>תלוי בעומס, לפעמים נשכח</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="meet_set" data-req><span class="qt">איך אתם קובעים שיחת היכרות או פגישה?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="meet_set" value="הלוך-חזור בוואטסאפ עד שמסתדר"><span>הלוך-חזור בוואטסאפ עד שמסתדר</span></label>
+        <label><input type="radio" name="meet_set" value="קישור לקביעה עצמית"><span>קישור לקביעה עצמית</span></label>
+        <label><input type="radio" name="meet_set" value="בטלפון"><span>בטלפון</span></label>
+        <label><input type="radio" name="meet_set" value="אין אצלנו פגישות"><span>אין אצלנו פגישות</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="followup" data-req><span class="qt">מישהו שאל, קיבל מחיר ונעלם. מה קורה?</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="followup" value="תמיד חוזרים אליו"><span>תמיד חוזרים אליו</span></label>
+        <label><input type="radio" name="followup" value="לפעמים, כשנזכרים"><span>לפעמים, כשנזכרים</span></label>
+        <label><input type="radio" name="followup" value="לא, אין זמן"><span>לא, אין זמן</span></label>
+        <label><input type="radio" name="followup" value="לא נעים לחזור"><span>לא נעים לחזור</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="reminders" data-req><span class="qt">תזכורות לפני פגישה או תור</span>
+      <div class="opt" data-type="radio">
+        <label><input type="radio" name="reminders" value="נשלחות ידנית"><span>נשלחות ידנית</span></label>
+        <label><input type="radio" name="reminders" value="יוצאות אוטומטית"><span>יוצאות אוטומטית</span></label>
+        <label><input type="radio" name="reminders" value="לא נשלחות"><span>לא נשלחות</span></label>
+        <label><input type="radio" name="reminders" value="לא רלוונטי לעסק"><span>לא רלוונטי לעסק</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="helpers" data-req><span class="qt">יש מישהו שעוזר לכם עם החלקים האלה?</span><span class="hint">אפשר לבחור כמה</span>
+      <div class="opt" data-type="checkbox">
+        <label><input type="checkbox" name="helpers" value="לא, הכול עלינו"><span>לא, הכול עלינו</span></label>
+        <label><input type="checkbox" name="helpers" value="מנהל/ת משרד או עוזר/ת אישי/ת"><span>מנהל/ת משרד או עוזר/ת אישי/ת</span></label>
+        <label><input type="checkbox" name="helpers" value="מנהל/ת סושיאל"><span>מנהל/ת סושיאל</span></label>
+        <label><input type="checkbox" name="helpers" value="רואה חשבון / הנהלת חשבונות"><span>רואה חשבון / הנהלת חשבונות</span></label>
+        <label><input type="checkbox" name="helpers" value="בן או בת משפחה"><span>בן או בת משפחה</span></label>
+      </div>
+      <div class="errmsg">צריך לבחור לפחות אפשרות אחת</div>
+    </div>
+  </section>
+
+  <!-- 5. כלים -->
+  <section class="screen" data-step="5">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">⚙</div><div><h2>הכלים שלכם</h2><p class="sub" style="margin:0">אין פה תשובה נכונה. גם "לא מכירה" זו תשובה מצוינת</p></div></div>
+    <div class="q" data-q="tools" data-req data-rate><span class="qt">באיזו רמה אתם משתמשים בכל כלי?</span><span class="hint">0 = לא משתמשים · 5 = משתמשים המון ובביטחון</span>
+      <table class="rate" role="presentation">
+        <thead><tr><th>כלי</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+      <div class="errmsg">צריך לדרג את כל הכלים</div>
+    </div>
+    <div class="q" data-q="learn"><span class="qt">על מה הייתם רוצים הדרכה?</span><span class="hint">אפשר לבחור כמה · לא חובה</span>
+      <div class="opt" data-type="checkbox" data-other="learn_other">
+        <label><input type="checkbox" name="learn" value="איך להוציא יותר מ-ChatGPT / Claude"><span>איך להוציא יותר מ-ChatGPT / Claude</span></label>
+        <label><input type="checkbox" name="learn" value="עריכת סרטונים בעזרת AI"><span>עריכת סרטונים בעזרת AI</span></label>
+        <label><input type="checkbox" name="learn" value="תכנון תוכן לחודש בשעה"><span>תכנון תוכן לחודש בשעה</span></label>
+        <label><input type="checkbox" name="learn" value="מענה אוטומטי בוואטסאפ עסקי"><span>מענה אוטומטי בוואטסאפ עסקי</span></label>
+        <label><input type="checkbox" name="learn" value="קביעת פגישות בלי הלוך-חזור"><span>קביעת פגישות בלי הלוך-חזור</span></label>
+        <label><input type="checkbox" name="learn" value="מעקב תשלומים וחשבוניות"><span>מעקב תשלומים וחשבוניות</span></label>
+        <label><input type="checkbox" name="learn" value="ניהול לקוחות במקום אחד"><span>ניהול לקוחות במקום אחד</span></label>
+        <label><input type="checkbox" name="learn" value="אחר"><span>אחר</span></label>
+      </div>
+      <input type="text" class="other" id="learn_other" name="learn_other" placeholder="על מה?" aria-label="נושא אחר להדרכה">
+    </div>
+  </section>
+
+  <!-- 6. הדבר האחד -->
+  <section class="screen" data-step="6">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">★</div><div><h2>ושאלה אחת אחרונה</h2><p class="sub" style="margin:0">החשובה מכולן</p></div></div>
+    <div class="q" data-q="one_thing" data-req><span class="qt">אם מחר בבוקר דבר אחד היה קורה לבד, בלעדיכם, מה הייתם בוחרים?</span>
+      <div class="opt" data-type="radio" data-other="one_thing_other">
+        <label><input type="radio" name="one_thing" value="מענה ראשון לפניות"><span>מענה ראשון לפניות</span></label>
+        <label><input type="radio" name="one_thing" value="מעקב ותזכורות תשלום"><span>מעקב ותזכורות תשלום</span></label>
+        <label><input type="radio" name="one_thing" value="קביעת פגישות ותזכורות"><span>קביעת פגישות ותזכורות</span></label>
+        <label><input type="radio" name="one_thing" value="תכנון ופרסום תוכן"><span>תכנון ופרסום תוכן</span></label>
+        <label><input type="radio" name="one_thing" value="חזרה ללקוחות שלא סגרו"><span>חזרה ללקוחות שלא סגרו</span></label>
+        <label><input type="radio" name="one_thing" value="הוצאת חשבוניות"><span>הוצאת חשבוניות</span></label>
+        <label><input type="radio" name="one_thing" value="אחר"><span>משהו אחר</span></label>
+      </div>
+      <input type="text" class="other" id="one_thing_other" name="one_thing_other" placeholder="מה זה היה?" aria-label="דבר אחר">
+      <div class="errmsg">צריך לבחור תשובה</div>
+    </div>
+    <div class="q" data-q="free"><label class="qt" for="free">רוצים להוסיף משהו במילים שלכם?</label><span class="hint">לא חובה</span>
+      <textarea id="free" name="free" placeholder="מה הכי מעצבן אתכם בניהול היומיומי של העסק?"></textarea>
+    </div>
+    <div class="q" data-q="contact"><span class="qt">רוצים לקבל את ההדרכות הקצרות?</span><span class="hint">לא חובה. אפשר גם לשלוח בלי פרטים</span>
+      <input type="text" name="name" placeholder="שם" aria-label="שם" autocomplete="name">
+      <input type="tel" name="phone" placeholder="טלפון לוואטסאפ" aria-label="טלפון" autocomplete="tel" inputmode="tel">
+      <input type="email" name="email" placeholder="מייל" aria-label="מייל" autocomplete="email" inputmode="email">
+      <label class="consent"><input type="checkbox" name="consent" id="consent" value="כן"><span>אני מאשר/ת לתהילה כהן (tehilauto) לשמור את הפרטים כדי לשלוח לי הדרכות ותוכן מקצועי. אפשר להסיר בכל רגע, והפרטים לא יועברו לאף אחד.</span></label>
+      <div class="errmsg" id="consentErr">כדי לשמור את הפרטים צריך לסמן אישור</div>
+    </div>
+  </section>
+
+  <!-- 7. תודה -->
+  <section class="screen done" data-step="7">
+    <div class="badge" aria-hidden="true">✓</div>
+    <h1>תודה רבה!!</h1>
+    <p class="lead">התשובות שלכם עוזרות לי להבין מה באמת חשוב לבעלי עסקים, ולבנות הדרכות שחוסכות זמן אמיתי.</p>
+    <p class="sub">מכירים עוד בעלי עסקים שזה יכול לעזור להם? אשמח מאוד שתעבירו הלאה 💛</p>
+    <div class="share">
+      <a class="btn wa" id="waShare" href="#" target="_blank" rel="noopener">לשתף בוואטסאפ</a>
+      <button type="button" class="btn sec" id="copyLink">להעתיק קישור</button>
+    </div>
+    <a class="foot" style="margin-top:26px" href="https://tehilauto.com" target="_blank" rel="noopener"><b>האוטומציה שמאחורי ההצלחה</b> · tehilauto.com</a>
+  </section>
+
+</form>
+</main>
+
+<nav class="nav" id="nav">
+  <div class="in">
+    <button type="button" class="btn sec" id="back" hidden>חזרה</button>
+    <button type="button" class="btn pri" id="next">יאללה, מתחילים <b>←</b></button>
+  </div>
+  <a class="foot" href="https://tehilauto.com" target="_blank" rel="noopener"><b>האוטומציה שמאחורי ההצלחה</b> · tehilauto.com</a>
+</nav>
+
+<script>
+/* ===== הגדרה אחת: כתובת ה-Web App של Google Apps Script (נגמרת ב-/exec) ===== */
+const WEBHOOK_URL = "PASTE_APPS_SCRIPT_URL_HERE";
+
+const TOOLS = ["ChatGPT","Claude","Canva","וואטסאפ עסקי","יומן גוגל","מערכת לניהול לקוחות"];
+const rb = document.getElementById("rateBody");
+TOOLS.forEach((t,i)=>{
+  const tr=document.createElement("tr");
+  const th=document.createElement("td"); th.textContent=t; tr.appendChild(th);
+  for(let v=0;v<=5;v++){
+    const td=document.createElement("td");
+    const inp=document.createElement("input");
+    inp.type="radio"; inp.name="tool_"+i; inp.value=v;
+    inp.setAttribute("aria-label", t+" רמה "+v);
+    td.appendChild(inp); tr.appendChild(td);
+  }
+  rb.appendChild(tr);
+});
+
+const screens=[...document.querySelectorAll(".screen")];
+const LAST_Q=6, DONE=7;
+let cur=0;
+const nextBtn=document.getElementById("next"), backBtn=document.getElementById("back");
+
+function render(){
+  screens.forEach((s,i)=>s.classList.toggle("on",i===cur));
+  const pct = cur===0?0: Math.round(cur/DONE*100);
+  document.getElementById("barFill").style.width=pct+"%";
+  document.getElementById("bar").setAttribute("aria-valuenow",pct);
+  document.getElementById("stepCount").textContent = (cur>0&&cur<DONE)?`שלב ${cur} מתוך ${LAST_Q}`:"";
+  backBtn.hidden = cur===0||cur===DONE;
+  document.getElementById("nav").style.display = cur===DONE?"none":"";
+  nextBtn.innerHTML = cur===0?'יאללה, מתחילים <b>←</b>': cur===LAST_Q?'לשלוח <b>✓</b>':'הבא <b>←</b>';
+  window.scrollTo({top:0,behavior:"smooth"});
+  const h=screens[cur].querySelector("h1,h2"); if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+}
+
+function valid(step){
+  let ok=true, first=null;
+  screens[step].querySelectorAll(".q[data-req]").forEach(q=>{
+    let good;
+    if(q.hasAttribute("data-rate")){
+      good = TOOLS.every((_,i)=>q.querySelector(`input[name="tool_${i}"]:checked`));
+    } else {
+      good = !!q.querySelector("input:checked");
+    }
+    q.classList.toggle("err",!good);
+    if(!good){ok=false; first=first||q;}
+  });
+  if(step===LAST_Q){
+    const hasContact=["name","phone","email"].some(n=>document.querySelector(`[name="${n}"]`).value.trim());
+    const cq=document.querySelector('.q[data-q="contact"]');
+    const bad = hasContact && !document.getElementById("consent").checked;
+    cq.classList.toggle("err",bad);
+    if(bad){ok=false; first=first||cq;}
+  }
+  if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+  return ok;
+}
+
+// הסרת שגיאה בבחירה, "אחר", והגבלת מקסימום
+document.addEventListener("change",e=>{
+  const q=e.target.closest(".q"); if(q) q.classList.remove("err");
+  const grp=e.target.closest(".opt");
+  if(grp&&grp.dataset.other){
+    const o=document.getElementById(grp.dataset.other);
+    const show = grp.querySelector('input[value="אחר"]').checked;
+    o.classList.toggle("show",show); if(show) o.focus();
+  }
+  if(grp&&grp.dataset.max&&e.target.checked){
+    const n=grp.querySelectorAll("input:checked").length;
+    if(n>+grp.dataset.max) e.target.checked=false;
+  }
+});
+
+function collect(){
+  const fd=new FormData(document.getElementById("f"));
+  const out={submitted_at:new Date().toISOString(), source:new URLSearchParams(location.search).get("src")||""};
+  for(const [k,v] of fd.entries()){
+    if(k.startsWith("tool_")) continue;
+    out[k]= out[k]? out[k]+", "+v : v;
+  }
+  TOOLS.forEach((t,i)=>{const c=document.querySelector(`input[name="tool_${i}"]:checked`); out["כלי: "+t]=c?c.value:"";});
+  if(!out.consent){ delete out.name; delete out.phone; delete out.email; }
+  return out;
+}
+
+async function send(data){
+  const body=new URLSearchParams();
+  Object.entries(data).forEach(([k,v])=>body.append(k,v));
+  try{
+    if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(WEBHOOK_URL)) throw new Error("webhook not set");
+    await fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",body});
+  }catch(err){
+    try{localStorage.setItem("tehila_survey_pending",JSON.stringify(data));}catch(_){}
+  }
+}
+
+nextBtn.addEventListener("click",async()=>{
+  if(cur>0 && !valid(cur)) return;
+  if(cur===LAST_Q){
+    nextBtn.disabled=true; nextBtn.textContent="שולח...";
+    await send(collect());
+    nextBtn.disabled=false;
+  }
+  cur++; render();
+});
+backBtn.addEventListener("click",()=>{cur--;render();});
+
+// שיתוף
+const shareUrl=location.href.split("?")[0];
+document.getElementById("waShare").href="https://wa.me/?text="+encodeURIComponent("עניתי עכשיו על שאלון של 3 דקות לבעלי עסקים,\nותוך כדי גיליתי כמה זמן הולך לי על דברים שיכולים לקרות לבד 😅\nשווה גם לך לענות 👇\n"+shareUrl);
+document.getElementById("copyLink").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(shareUrl); e.target.textContent="הועתק ✓";}catch(_){e.target.textContent=shareUrl;}
+});
+
+render();
+</script>
+</body>
+</html>
