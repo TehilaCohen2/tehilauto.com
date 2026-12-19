@@ -127,6 +127,60 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="live-css">
+  /* ===== שכבת "חיים": רקע, חשיפה בגלילה, כיתובים ===== */
+  .bg-float{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bg-float svg{position:absolute;opacity:.10;animation:drift 26s ease-in-out infinite alternate}
+  .bg-float .h1{width:240px;top:12%;right:-80px}
+  .bg-float .h2{width:160px;bottom:18%;left:-50px;animation-duration:32s;animation-delay:-8s}
+  .bg-float .h3{width:90px;top:55%;right:8%;opacity:.07;animation-duration:20s;animation-delay:-4s}
+  @keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(-30px,40px) rotate(40deg)}}
+  main,.top,.bar{position:relative;z-index:1}
+  .nav{z-index:10}
+  .bar i{position:relative;overflow:hidden}
+  .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(100%);animation:shine 2.4s ease-in-out infinite}
+  @keyframes shine{to{transform:translateX(-100%)}}
+
+  .rv{opacity:0;transform:translateY(26px) scale(.98)}
+  .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+
+  .screen.on .sec-icon{animation:iconPop .7s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes iconPop{from{transform:scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+  .sec-head h2{position:relative;display:inline-block}
+  .sec-head h2::after{content:"";position:absolute;right:0;left:0;bottom:-3px;height:3px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:right}
+  .screen.on .sec-head h2::after{animation:line .8s .35s ease both}
+
+  .q{position:relative;transition:border-color .3s,box-shadow .3s}
+  .q.ok{border-color:#e4cf9f;box-shadow:0 6px 22px -14px rgba(201,150,58,.6)}
+  .q::after{content:"✓";position:absolute;top:-11px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .q.ok::after{transform:scale(1)}
+  .q.err::after{transform:scale(0)}
+  .opt input:checked+span{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:none}}
+  .rate input:checked{animation:pop .3s ease}
+
+  .cap{display:flex;gap:10px;align-items:flex-end;margin:-2px 4px 18px}
+  .cap .av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-family:"Secular One","Heebo",sans-serif;font-size:16px;flex:none;box-shadow:0 0 0 3px var(--gold-l)}
+  .cap .bub{position:relative;background:var(--gold-l);color:var(--ink-2);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15.5px;font-weight:500;max-width:88%;min-height:40px}
+  .cap .dots{display:flex;gap:4px;padding:6px 2px}
+  .cap .dots i{width:7px;height:7px;border-radius:50%;background:var(--gold-d);opacity:.4;animation:dot 1s infinite}
+  .cap .dots i:nth-child(2){animation-delay:.15s}.cap .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+  .cap .txt{display:none}
+  .cap.typed .dots{display:none}
+  .cap.typed .txt{display:inline;animation:rise .45s ease both}
+
+  .btn.pri.ready{animation:ready 1.6s ease-in-out infinite}
+  @keyframes ready{0%,100%{box-shadow:0 0 0 0 rgba(201,150,58,.55)}50%{box-shadow:0 0 0 8px rgba(201,150,58,0)}}
+
+  .screen.done.on .badge{animation:badge .8s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes badge{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.cap .dots{display:none}.cap .txt{display:inline}.bg-float,.confetti{display:none}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -552,6 +606,117 @@ document.getElementById("copyLink").addEventListener("click",async e=>{
 });
 
 render();
+</script>
+<script>
+/* ===== שכבת "חיים": חשיפה בגלילה, כיתובים, התקדמות ===== */
+(function(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const screens=[...document.querySelectorAll(".screen")];
+  const LAST=6;
+
+  // רקע: משושים זהובים שצפים לאט
+  const hex='<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#C9963A" stroke-width="3"><path d="M100 10 178 55v90l-78 45-78-45V55z"/><path d="M100 38 154 69v62l-54 31-54-31V69z" opacity=".6"/></g></svg>';
+  const bg=document.createElement("div"); bg.className="bg-float"; bg.setAttribute("aria-hidden","true");
+  bg.innerHTML=hex.replace("<svg",'<svg class="h1"')+hex.replace("<svg",'<svg class="h2"')+hex.replace("<svg",'<svg class="h3"');
+  document.body.prepend(bg);
+
+  // כיתובים שמופיעים תוך כדי גלילה (אחרי השאלה המצוינת)
+  const CAPS={
+    biz_type:"התחלה מצוינת. עוד שתי שאלות קטנות על העסק",
+    mkt_where:"שיווק זה המקום שבו הכי הרבה זמן בורח בלי שמרגישים. נשארו שתי שאלות בפרק",
+    pay_know:"בדיקת העברות ורדיפה אחרי תשלומים הן בדיוק מסוג הדברים שאפשר להעביר למערכת 💡",
+    pay_chase:"כמעט סוף הפרק. נשארה שאלה אחת על חשבוניות",
+    lead_reply:"פנייה שנענית מהר שווה הרבה יותר מפנייה שנענית מושלם ⚡",
+    followup:"כבר עברנו יותר מחצי שאלון 🎉",
+    tools:"אין פה תשובה נכונה. גם 0 זה לגמרי בסדר 🙂",
+    one_thing:"וזהו, כמעט. שתי שורות אחרונות, ושתיהן לא חובה"
+  };
+  Object.entries(CAPS).forEach(([k,t])=>{
+    const q=document.querySelector(`.q[data-q="${k}"]`); if(!q) return;
+    const c=document.createElement("div"); c.className="cap"; c.setAttribute("role","note");
+    c.innerHTML='<span class="av" aria-hidden="true">ת</span><div class="bub"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt"></span></div>';
+    c.querySelector(".txt").textContent=t;
+    q.after(c);
+  });
+
+  // חשיפה בגלילה
+  let batch=0, batchTimer=null;
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const el=en.target; io.unobserve(el);
+      el.style.transitionDelay=(batch++*0.09)+"s";
+      el.classList.add("in");
+      if(el.classList.contains("cap")) setTimeout(()=>el.classList.add("typed"), reduce?0:900+batch*90);
+    });
+    clearTimeout(batchTimer); batchTimer=setTimeout(()=>batch=0,120);
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+
+  function arm(screen){
+    if(+screen.dataset.step<1||+screen.dataset.step>LAST) return;
+    screen.querySelectorAll(".q,.cap").forEach(el=>{
+      el.classList.remove("in","typed"); el.style.transitionDelay="";
+      if(reduce){el.classList.add("in","typed");return;}
+      el.classList.add("rv"); io.observe(el);
+    });
+  }
+
+  // תשובה שסומנה: וי זהוב בפינה + התקדמות בתוך הפרק
+  function answered(q){
+    if(q.hasAttribute("data-rate")){
+      const rows=q.querySelectorAll("tbody tr").length;
+      return rows>0 && q.querySelectorAll("input:checked").length>=rows;
+    }
+    if(q.dataset.q==="contact") return [...q.querySelectorAll("input[type=text],input[type=tel],input[type=email]")].some(i=>i.value.trim());
+    if(q.querySelector("textarea")) return !!q.querySelector("textarea").value.trim();
+    return !!q.querySelector("input:checked");
+  }
+  function refresh(){
+    const cur=screens.findIndex(s=>s.classList.contains("on"));
+    const nextBtn=document.getElementById("next");
+    if(cur<1||cur>LAST){nextBtn.classList.remove("ready");return;}
+    const qs=[...screens[cur].querySelectorAll(".q")];
+    qs.forEach(q=>q.classList.toggle("ok",answered(q)));
+    const req=qs.filter(q=>q.hasAttribute("data-req"));
+    const done=req.filter(q=>q.classList.contains("ok")).length;
+    const frac=req.length?done/req.length:1;
+    const pct=Math.round(((cur-1)+frac)/7*100);
+    document.getElementById("barFill").style.width=pct+"%";
+    document.getElementById("bar").setAttribute("aria-valuenow",pct);
+    nextBtn.classList.toggle("ready", req.length>0 && done===req.length);
+  }
+  document.addEventListener("change",refresh);
+  document.addEventListener("input",e=>{if(e.target.matches("textarea,input[type=text],input[type=tel],input[type=email]"))refresh();});
+
+  // קונפטי בסיום
+  function confetti(){
+    if(reduce) return;
+    const box=document.createElement("div"); box.className="confetti"; box.setAttribute("aria-hidden","true");
+    const cols=["#C9963A","#e2b968","#161616","#f3e6cc","#a87a26"];
+    for(let i=0;i<70;i++){
+      const p=document.createElement("i");
+      p.style.left=Math.random()*100+"%";
+      p.style.background=cols[i%cols.length];
+      p.style.animationDuration=(2.2+Math.random()*2.2)+"s";
+      p.style.animationDelay=(Math.random()*.6)+"s";
+      p.style.transform=`rotate(${Math.random()*360}deg)`;
+      box.appendChild(p);
+    }
+    document.body.appendChild(box); setTimeout(()=>box.remove(),5500);
+  }
+
+  // מעקב אחרי מעבר בין מסכים (בלי לגעת בלוגיקה של השאלון)
+  const mo=new MutationObserver(muts=>{
+    muts.forEach(m=>{
+      const s=m.target;
+      if(s.classList.contains("on") && !m.oldValue?.split(" ").includes("on")){
+        arm(s); refresh();
+        if(s.classList.contains("done")) confetti();
+      }
+    });
+  });
+  screens.forEach(s=>mo.observe(s,{attributes:true,attributeFilter:["class"],attributeOldValue:true}));
+})();
 </script>
 </body>
 </html>
