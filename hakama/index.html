@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מקימים את החנות שלך ב-Takbit</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF7F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF7F4; --blush50:#FCF5F2; --blush100:#F8ECE7; --blush200:#F1DDD6; --blush300:#E7C9BF; --blush400:#CDA095;
+  --leaf:#3F5E4A; --leafd:#2E4637; --leaf50:#EEF2EE; --ink:#3A2E2B; --muted:#6B5B56; --danger:#B03A2E;
+  --r:18px; --shadow:0 1px 2px rgba(58,46,43,.05),0 8px 24px rgba(58,46,43,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 Assistant,Arial,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.25;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--leaf)}
+.skip{position:absolute;right:-9999px;top:8px;background:var(--leaf);color:#fff;padding:8px 14px;border-radius:10px;z-index:50}
+.skip:focus{right:8px}
+:focus-visible{outline:3px solid #7FA58B;outline-offset:2px;border-radius:8px}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush200)}
+.top-in{max-width:680px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.top img{height:22px;width:auto;display:block}
+.save{margin-inline-start:auto;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:24px}
+.save .dot{width:8px;height:8px;border-radius:50%;background:var(--blush300)}
+.save.ok .dot{background:#6FA27F}
+.save.busy .dot{background:#E0B25C;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.prog{max-width:680px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px}
+.prog span{flex:1;height:5px;border-radius:9px;background:var(--blush200);transition:background .4s}
+.prog span.on{background:var(--leaf)}
+.prog span.past{background:#9DB8A5}
+
+main{max-width:680px;margin:0 auto;padding:22px 18px 120px}
+.step{display:none;animation:in .45s ease both}
+.step.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-size:14px;font-weight:700;color:var(--blush400);letter-spacing:.02em;margin-bottom:6px}
+.step h2{font-size:clamp(24px,5.5vw,30px);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--blush200);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label.l,.l{display:block;font-weight:700;margin-bottom:6px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:-2px;margin-bottom:8px}
+.opt{font-weight:400;color:var(--muted);font-size:14px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea,select{
+  width:100%;background:var(--blush50);border:1.5px solid var(--blush200);border-radius:14px;padding:12px 14px;outline:none;transition:border .2s,background .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--leaf);background:#fff}
+textarea{min-height:96px;resize:vertical}
+input[type=tel],input[type=email]{direction:ltr;text-align:right}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--blush200);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .15s;font-size:16px;line-height:1.3}
+.chip:hover{border-color:var(--blush400)}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.chip.x{display:inline-flex;align-items:center;gap:6px;background:var(--leaf50);border-color:#CFDCD2}
+.chip.x button{border:0;background:none;padding:0 2px;cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
+
+/* colors */
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--blush200);cursor:pointer;position:relative}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw.any{background:conic-gradient(#e8a1a1,#e8d3a1,#a8d5b0,#a1c4e8,#c9a1e8,#e8a1a1);}
+
+/* drop / upload */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  border:2px dashed var(--blush300);border-radius:var(--r);background:var(--blush50);padding:22px 16px;cursor:pointer;transition:all .2s;position:relative}
+.drop:hover,.drop.over{border-color:var(--leaf);background:var(--leaf50)}
+.drop .ic{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.drop b{font-size:17px}
+.drop small{color:var(--muted);font-size:14px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.files{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.file{display:flex;align-items:center;gap:10px;background:var(--blush50);border-radius:12px;padding:8px 10px;font-size:15px}
+.file img,.file .fi{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#fff;flex:none;display:grid;place-items:center;font-size:20px}
+.file .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:13px;color:var(--muted);white-space:nowrap}
+.st.ok{color:#3E7A51}.st.err{color:var(--danger)}
+.rm{border:0;background:none;cursor:pointer;color:var(--muted);font-size:20px;padding:4px 6px;line-height:1}
+.logo-prev{display:flex;align-items:center;gap:14px}
+.logo-prev img{max-width:120px;max-height:80px;border-radius:12px;background:#fff;border:1px solid var(--blush200);padding:6px;object-fit:contain}
+
+/* products */
+.prod{display:grid;grid-template-columns:76px 1fr;gap:12px;background:#fff;border:1px solid var(--blush200);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.prod .ph{width:76px;height:76px;border-radius:14px;background:var(--blush100);display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .ph input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.prod .ph .badge{position:absolute;bottom:4px;inset-inline-start:4px;background:rgba(255,255,255,.92);border-radius:8px;font-size:11px;padding:1px 6px}
+.prod .row{display:flex;gap:8px}
+.prod .row input[name=name]{flex:1}
+.prod .row .price{width:110px;flex:none;position:relative}
+.prod .row .price input{padding-inline-end:28px}
+.prod .row .price::after{content:"₪";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.prod input,.prod select,.prod textarea{padding:9px 12px;border-radius:12px;font-size:16px}
+.prod select{margin-top:8px}
+.prod details{margin-top:6px}
+.prod summary{cursor:pointer;color:var(--leaf);font-size:15px;font-weight:600;list-style:none;padding:4px 0}
+.prod summary::-webkit-details-marker{display:none}
+.prod details textarea{min-height:64px;margin-top:6px}
+.prod .tools{display:flex;justify-content:space-between;align-items:center}
+.addrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ghost{border:1.5px dashed var(--blush300);background:transparent;border-radius:14px;padding:10px 16px;cursor:pointer;color:var(--leaf);font-weight:700}
+.ghost:hover{border-color:var(--leaf);background:var(--leaf50)}
+.inline{display:flex;gap:8px}
+.inline input{flex:1}
+.small-btn{border:0;background:var(--leaf);color:#fff;border-radius:12px;padding:0 16px;cursor:pointer;font-weight:700}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--blush200)}
+
+/* yes/no */
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.tip{background:var(--leaf50);border-radius:14px;padding:12px 14px;font-size:15px;color:#2E4637;display:flex;gap:10px;align-items:flex-start}
+
+/* nav */
+.nav{position:fixed;bottom:0;inset-inline:0;background:linear-gradient(to top,var(--ivory) 70%,rgba(251,247,244,0));padding:18px 18px calc(16px + env(safe-area-inset-bottom));z-index:15}
+.nav-in{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:16px;padding:15px 24px;font-weight:700;font-size:17px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--leaf);color:#fff;flex:1;box-shadow:0 6px 18px rgba(63,94,74,.25)}
+.btn.main:hover{background:var(--leafd)}
+.btn.main:disabled{opacity:.6;cursor:default}
+.btn.back{background:#fff;border:1.5px solid var(--blush200);color:var(--ink);padding:15px 18px}
+.skipq{display:block;text-align:center;margin-top:10px;font-size:15px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;width:100%}
+
+/* welcome */
+.hero{text-align:center;padding-top:14px}
+.hero .wave{font-size:46px;display:inline-block;animation:wave 2.2s ease-in-out 1}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.hero h1{font-size:clamp(28px,7vw,38px);margin:8px 0 10px}
+.hero p{color:var(--muted);max-width:460px;margin:0 auto 22px}
+.steps-preview{display:grid;gap:10px;text-align:start;max-width:440px;margin:0 auto 18px}
+.steps-preview div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--blush200);border-radius:14px;padding:10px 14px}
+.steps-preview i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--blush100);display:grid;place-items:center;flex:none}
+.reassure{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+/* done */
+.done{text-align:center;padding-top:30px}
+.done .big{font-size:64px}
+.done h2{margin:10px 0}
+.notice{border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.notice.warn{background:#FFF6E5;color:#6B4E12}
+.notice.err{background:#FDF0EE;color:var(--danger)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:28px}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+dialog{border:0;border-radius:var(--r);max-width:520px;width:calc(100% - 32px);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+dialog::backdrop{background:rgba(58,46,43,.35)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:600px){.card{padding:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="top-in">
+    <img src="logo.png" alt="Takbit" width="82" height="22">
+    <div class="save" id="save" aria-live="polite"><span class="dot"></span><span id="saveTxt"></span></div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div id="topNotice"></div>
+
+  <!-- 0 · פתיחה -->
+  <section class="step" data-step="0" aria-labelledby="h0">
+    <div class="hero">
+      <span class="wave" aria-hidden="true">👋</span>
+      <h1 id="h0">מקימים את החנות שלך</h1>
+      <p id="heroText">כאן אוספים את כל מה שצריך כדי שהחנות שלך ב-Takbit תהיה מוכנה. בלי לחץ: מה שאין עכשיו, אפשר לדלג ולהשלים אחר כך.</p>
+      <div class="steps-preview" aria-label="מה נעבור">
+        <div><i aria-hidden="true">🏷️</i><span>כמה מילים על העסק</span></div>
+        <div><i aria-hidden="true">🎨</i><span>לוגו וצבע</span></div>
+        <div><i aria-hidden="true">📸</i><span>מוצרים, תמונות ומחירים</span></div>
+        <div><i aria-hidden="true">🚚</i><span>איך מזמינים ומקבלים</span></div>
+      </div>
+      <div class="reassure"><span>⏱️ בערך 10 דקות</span><span>💾 נשמר לבד</span><span>📱 נוח גם מהטלפון</span></div>
+    </div>
+  </section>
+
+  <!-- 1 · העסק -->
+  <section class="step" data-step="1" aria-labelledby="h1">
+    <div class="kicker">שלב 1 מתוך 5</div>
+    <h2 id="h1">נעים להכיר 🙂</h2>
+    <p class="lead">רק כמה פרטים, כדי שהחנות תרגיש בדיוק כמו העסק שלך.</p>
+    <div class="card">
+      <div class="field">
+        <label class="l" for="biz_name">איך קוראים לעסק?</label>
+        <input type="text" id="biz_name" data-k="biz.name" autocomplete="organization" maxlength="80">
+      </div>
+      <div class="field">
+        <label class="l" for="biz_tagline">משפט קצר שמתאר את העסק <span class="opt">(לא חובה)</span></label>
+        <input type="text" id="biz_tagline" data-k="biz.tagline" maxlength="120" placeholder="למשל: עוגות בעיצוב אישי לכל שמחה">
+      </div>
+      <div class="field">
+        <span class="l" id="typeL">במה העסק עוסק?</span>
+        <div class="chips" role="group" aria-labelledby="typeL" id="typeChips"></div>
+        <input type="text" id="biz_typeOther" data-k="biz.typeOther" maxlength="80" placeholder="במה העסק עוסק?" aria-label="תחום אחר" style="margin-top:10px;display:none">
+      </div>
+      <div class="field">
+        <label class="l" for="biz_intro">כמה מילים על העסק <span class="opt">(לא חובה)</span></label>
+        <span class="hint">מה מיוחד אצלך? זה יופיע בראש החנות. אפשר לכתוב חופשי, נלטש ביחד.</span>
+        <textarea id="biz_intro" data-k="biz.intro" maxlength="1500"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · מראה -->
+  <section class="step" data-step="2" aria-labelledby="h2">
+    <div class="kicker">שלב 2 מתוך 5</div>
+    <h2 id="h2">איך החנות תיראה</h2>
+    <p class="lead">לוגו וצבע אחד, וזה כבר מרגיש שלך.</p>
+    <div class="card">
+      <div class="field">
+        <span class="l">הלוגו של העסק</span>
+        <div id="logoBox"></div>
+        <button type="button" class="chip" id="noLogo" aria-pressed="false" style="margin-top:10px">אין לי לוגו כרגע</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <span class="l" id="colorL">איזה צבע מתאים לעסק?</span>
+        <span class="hint">הצבע יופיע בכפתורים ובכותרות של החנות.</span>
+        <div class="swatches" role="group" aria-labelledby="colorL" id="swatches"></div>
+        <input type="text" id="look_colorFree" data-k="look.colorFree" maxlength="120" placeholder="צבע אחר או קוד צבע (לא חובה)" aria-label="צבע אחר" style="margin-top:12px">
+      </div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <span class="l" id="kashL">להציג תעודת כשרות בחנות?</span>
+        <div class="yn" role="group" aria-labelledby="kashL" data-yn="look.kashrut">
+          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן</button>
+          <button type="button" class="chip" data-v="no" aria-pressed="false">לא צריך</button>
+        </div>
+        <div id="kashBox" style="display:none;margin-top:12px">
+          <input type="text" id="look_kashrutText" data-k="look.kashrutText" maxlength="120" placeholder="למשל: כשרות רבנות ירושלים" aria-label="פרטי הכשרות">
+          <div id="kashFileBox" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · קשר -->
+  <section class="step" data-step="3" aria-labelledby="h3">
+    <div class="kicker">שלב 3 מתוך 5</div>
+    <h2 id="h3">איך לקוחות יכולים לפנות</h2>
+    <p class="lead">הפרטים האלה יופיעו בחנות, כדי שלקוחות יוכלו לשאול לפני שמזמינים.</p>
+    <div class="card">
+      <div class="field">
+        <label class="l" for="c_phone">טלפון לחנות</label>
+        <input type="tel" id="c_phone" data-k="contact.phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000">
+      </div>
+      <div class="field">
+        <label class="l" for="c_email">מייל לחנות</label>
+        <span class="hint">לכאן יגיעו גם ההתראות על הזמנות חדשות.</span>
+        <input type="email" id="c_email" data-k="contact.email" autocomplete="email" maxlength="120" placeholder="name@gmail.com">
+      </div>
+      <div class="field">
+        <span class="l" id="waL">להוסיף לחנות כפתור וואטסאפ?</span>
+        <div class="yn" role="group" aria-labelledby="waL" data-yn="contact.whatsapp">
+          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן, בשמחה</button>
+          <button type="button" class="chip" data-v="no" aria-pressed="false">לא צריך</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · מוצרים -->
+  <section class="step" data-step="4" aria-labelledby="h4">
+    <div class="kicker">שלב 4 מתוך 5 · החלק הכי כיפי</div>
+    <h2 id="h4">המוצרים שלך</h2>
+    <p class="lead">בוחרים כמה תמונות בבת אחת, וכל תמונה הופכת למוצר. ליד כל אחת כותבים שם ומחיר, וזהו.</p>
+
+    <div class="card">
+      <span class="l" id="catL">קטגוריות <span class="opt">(לא חובה)</span></span>
+      <span class="hint">איך לחלק את המוצרים בחנות? למשל: עוגות, עוגיות, מארזים.</span>
+      <div class="chips" id="cats" aria-labelledby="catL" style="margin-bottom:10px"></div>
+      <div class="inline">
+        <input type="text" id="catInput" maxlength="40" placeholder="שם קטגוריה" aria-label="שם קטגוריה חדשה" enterkeyhint="done">
+        <button type="button" class="small-btn" id="catAdd">הוספה</button>
+      </div>
+    </div>
+
+    <label class="drop" id="prodDrop">
+      <span class="ic" aria-hidden="true">📸</span>
+      <b>בחירת תמונות של מוצרים</b>
+      <small>אפשר לבחור כמה ביחד, מהגלריה או מהמחשב</small>
+      <input type="file" id="prodFiles" accept="image/*" multiple aria-label="בחירת תמונות של מוצרים">
+    </label>
+
+    <div id="prods" style="margin-top:14px" aria-live="polite"></div>
+
+    <div class="addrow">
+      <button type="button" class="ghost" id="addProd">+ מוצר בלי תמונה</button>
+    </div>
+
+    <div class="or">או</div>
+    <div class="card">
+      <span class="l">יש כבר מחירון או תפריט מוכן?</span>
+      <span class="hint">אפשר פשוט להעלות אותו (PDF, צילום, קובץ אקסל או וורד), ומשם נכניס את המוצרים בשבילך.</span>
+      <div id="priceBox"></div>
+    </div>
+  </section>
+
+  <!-- 5 · הזמנות -->
+  <section class="step" data-step="5" aria-labelledby="h5">
+    <div class="kicker">שלב 5 מתוך 5 · כמעט סיימנו</div>
+    <h2 id="h5">איך מזמינים ומקבלים</h2>
+    <p class="lead">בוחרים מה שמתאים, ומה שלא בטוח אפשר להשאיר. נסגור את זה ביחד.</p>
+    <div class="card">
+      <div class="field">
+        <span class="l" id="getL">איך ההזמנה מגיעה ללקוח?</span>
+        <div class="chips" role="group" aria-labelledby="getL">
+          <button type="button" class="chip" data-tog="orders.delivery" aria-pressed="false">🚚 משלוח</button>
+          <button type="button" class="chip" data-tog="orders.pickup" aria-pressed="false">🏠 איסוף עצמי</button>
+        </div>
+        <input type="text" id="o_area" data-k="orders.area" maxlength="200" placeholder="לאן שולחים? (אזורים, ומחיר משלוח אם יש)" aria-label="אזורי משלוח" style="margin-top:10px;display:none">
+        <input type="text" id="o_pickup" data-k="orders.pickupAddress" maxlength="200" placeholder="מאיפה אוספים? (עיר או כתובת)" aria-label="כתובת לאיסוף" style="margin-top:10px;display:none">
+      </div>
+      <div class="field">
+        <span class="l" id="daysL">באילו ימים ההזמנות יוצאות?</span>
+        <div class="chips" role="group" aria-labelledby="daysL" id="days"></div>
+      </div>
+      <div class="field">
+        <span class="l" id="cutL">עד מתי אפשר להזמין?</span>
+        <div class="chips" role="group" aria-labelledby="cutL" id="cutoff"></div>
+        <input type="text" id="o_cutOther" data-k="orders.cutoffOther" maxlength="120" placeholder="למשל: עד יום רביעי בצהריים" aria-label="עד מתי אפשר להזמין" style="margin-top:10px;display:none">
+      </div>
+      <div class="field">
+        <label class="l" for="o_min">סכום מינימום להזמנה <span class="opt">(לא חובה)</span></label>
+        <input type="number" id="o_min" data-k="orders.minOrder" inputmode="numeric" min="0" max="100000" placeholder="₪" style="max-width:160px">
+      </div>
+      <div class="field">
+        <span class="l" id="payL">איך לקוחות משלמים היום? <span class="opt">(אפשר כמה)</span></span>
+        <div class="chips" role="group" aria-labelledby="payL" id="pay"></div>
+      </div>
+      <div class="field">
+        <label class="l" for="o_notes">עוד משהו על ההזמנות? <span class="opt">(לא חובה)</span></label>
+        <textarea id="o_notes" data-k="orders.notes" maxlength="1500" placeholder="למשל: הזמנה גדולה רק שבוע מראש, בחג אין משלוחים"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · סיום -->
+  <section class="step" data-step="6" aria-labelledby="h6">
+    <div class="kicker">ממש לפני הסוף</div>
+    <h2 id="h6">יש עוד משהו?</h2>
+    <p class="lead">כל דבר שחשוב לך שנדע, או חומרים נוספים (תמונות של העסק, דוגמאות לחנויות שאהבת).</p>
+    <div class="card">
+      <div class="field">
+        <label class="l" for="ex_notes">הערות, בקשות, חלומות 🙂 <span class="opt">(לא חובה)</span></label>
+        <textarea id="ex_notes" data-k="extra.notes" maxlength="3000"></textarea>
+      </div>
+      <div class="field">
+        <span class="l">קבצים נוספים <span class="opt">(לא חובה)</span></span>
+        <div id="extraBox"></div>
+      </div>
+    </div>
+    <div class="card" id="summary"></div>
+    <p class="hint" style="text-align:center">גם אחרי השליחה אפשר לחזור לקישור הזה ולעדכן.</p>
+  </section>
+
+  <!-- 7 · תודה -->
+  <section class="step" data-step="7" aria-labelledby="h7">
+    <div class="done">
+      <div class="big" aria-hidden="true">🎉</div>
+      <h2 id="h7">איזה כיף, הכול הגיע!</h2>
+      <p class="lead">החומרים אצלנו, ומכאן ממשיכים להקים את החנות. בקרוב יגיע קישור לחנות מוכנה, ואם תהיה שאלה בדרך, נכתוב.</p>
+      <button type="button" class="btn back" id="editAgain">רוצה להוסיף או לתקן משהו</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    החומרים נשמרים בתיקייה פרטית ומשמשים רק להקמת החנות. אפשר לבקש למחוק אותם בכל זמן.
+    <br><button type="button" id="a11yOpen">הצהרת נגישות</button>
+  </div>
+</main>
+
+<nav class="nav" id="nav" aria-label="מעבר בין שלבים">
+  <div class="nav-in">
+    <button type="button" class="btn back" id="back" aria-label="חזרה לשלב הקודם">→</button>
+    <button type="button" class="btn main" id="next">יאללה, מתחילים</button>
+  </div>
+  <button type="button" class="skipq" id="later" hidden>אשלים את השלב הזה אחר כך</button>
+</nav>
+
+<dialog id="a11y" aria-labelledby="a11yH">
+  <h3 id="a11yH" style="margin-bottom:10px">הצהרת נגישות</h3>
+  <p>העמוד נבנה לפי תקן ישראלי 5568 ברמה AA: אפשר לעבור בו במקלדת, הוא קריא בקוראי מסך, הטקסט מתאים להגדלה עד 200%, והניגודיות מותאמת. אם משהו לא נוח או לא נגיש, אפשר לכתוב ל-<a href="mailto:takbitapp@gmail.com">takbitapp@gmail.com</a> ונטפל בזה.</p>
+  <button type="button" class="btn main" style="width:100%;margin-top:10px" onclick="this.closest('dialog').close()">סגירה</button>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+"use strict";
+/* ===== הגדרות ===== */
+const WEBHOOK_URL = ""; // כתובת ה-Apps Script שמסתיימת ב-/exec
+const LAST = 6;        // השלב האחרון לפני "תודה"
+
+const TYPES = ["מאפייה וקונדיטוריה","קייטרינג ואוכל ביתי","מתנות ומארזים","פרחים ואירועים","שוקולד ופרלינים","גבינות ומעדנייה","ירקות ופירות","עבודות יד ואומנות","דפוס והדפסות","ביגוד וטקסטיל","תכשיטים","קוסמטיקה טבעית","צעצועים","אחר"];
+const COLORS = [["#3F5E4A","ירוק עלה"],["#2F4A6B","כחול עמוק"],["#7A4B8C","סגול"],["#B8476A","ורוד פטל"],["#C9963A","זהב"],["#B5653A","טרקוטה"],["#8A6A55","חום קפה"],["#2B2B2B","שחור אלגנטי"],["any","לא משנה לי, שתבחרו"]];
+const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי"];
+const CUTOFF = ["באותו יום","יום לפני","יומיים לפני","שבוע לפני","אחר"];
+const PAY = ["מזומן","ביט / פייבוקס","העברה בנקאית","אשראי"];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const params = new URLSearchParams(location.search);
+const code = (params.get("k") || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const DEMO = !WEBHOOK_URL || params.has("demo");
+const LS = "hakama_" + (code || "demo");
+const LS_THUMBS = LS + "_thumbs";
+
+let d = blank();
+let thumbs = {};          // fid -> small dataURL (מקומי בלבד)
+let step = 0;
+let submitted = false;
+const blobs = new Map();  // fid -> File לניסיון חוזר
+let saveTimer = null, saving = false, pendingSave = false;
+
+function blank() {
+  return { v: 1, step: 0, biz: {}, look: {}, contact: {}, cats: [], products: [], priceList: [],
+    orders: { days: [], payment: [] }, extra: { files: [] } };
+}
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + Math.random()).toString(36)).replace(/-/g, "").slice(0, 16);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), d);
+const set = (path, v) => { const ks = path.split("."); let o = d; ks.slice(0, -1).forEach(k => o = (o[k] ??= {})); o[ks.at(-1)] = v; };
+
+/* ===== שרת ===== */
+async function api(action, payload = {}) {
+  if (DEMO) return { ok: true, demo: true, driveId: "demo" };
+  const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action, k: code, ...payload }) });
+  return r.json();
+}
+
+/* ===== שמירה ===== */
+function persistLocal() {
+  try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) {}
+  try { localStorage.setItem(LS_THUMBS, JSON.stringify(thumbs)); } catch (e) { /* מלא: מוותרים על תמונות ממוזערות */ }
+}
+function cleanDraft() {
+  const c = JSON.parse(JSON.stringify(d));
+  const strip = f => f && f.status === "ok" ? { id: f.id, name: f.name, driveId: f.driveId, status: "ok" } : null;
+  c.look.logo = strip(c.look.logo); c.look.kashrutFile = strip(c.look.kashrutFile);
+  c.products.forEach(p => p.img = strip(p.img));
+  c.priceList = (c.priceList || []).map(strip).filter(Boolean);
+  c.extra.files = (c.extra.files || []).map(strip).filter(Boolean);
+  c.savedAt = d.savedAt = Date.now();
+  try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) {}
+  return c;
+}
+function setSave(state, txt) {
+  const el = $("#save"); el.className = "save " + state; $("#saveTxt").textContent = txt;
+}
+function changed() {
+  if (step > 0 && step !== 7) d.step = step; persistLocal();
+  setSave("busy", "שומרים…");
+  clearTimeout(saveTimer); saveTimer = setTimeout(pushSave, 1200);
+}
+async function pushSave() {
+  if (saving) { pendingSave = true; return; }
+  saving = true;
+  try {
+    const r = await api("save", { draft: cleanDraft() });
+    if (r.ok) setSave("ok", DEMO ? "נשמר במכשיר (תצוגה)" : "נשמר");
+    else setSave("", "נשמר במכשיר, ננסה שוב");
+  } catch (e) { setSave("", "נשמר במכשיר, ננסה שוב"); clearTimeout(saveTimer); saveTimer = setTimeout(pushSave, 8000); }
+  saving = false;
+  if (pendingSave) { pendingSave = false; pushSave(); }
+}
+
+/* ===== קבצים ===== */
+function readAsDataURL(blob) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob); }); }
+async function shrink(file, max, q) {
+  if (!file.type.startsWith("image/") || file.type === "image/gif" || file.type === "image/svg+xml") return null;
+  try {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * s); cv.height = Math.round(bmp.height * s);
+    const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(r, file.type === "image/png" && max < 1000 ? "image/png" : "image/jpeg", q));
+  } catch (e) { return null; }
+}
+const queue = []; let active = 0;
+function enqueue(job) { queue.push(job); pump(); }
+function pump() {
+  while (active < 2 && queue.length) {
+    const job = queue.shift(); active++;
+    job().finally(() => { active--; pump(); });
+  }
+}
+/** מעלה קובץ. ref = אובייקט הקובץ בתוך d. label = שם מוצר לשם הקובץ */
+async function newFileRef(file, kind, opts = {}) {
+  const ref = { id: uid(), name: file.name || "file", status: "up", kind };
+  const isLogo = kind === "logo";
+  const t = await shrink(file, isLogo ? 400 : 200, .8);
+  if (t) { try { thumbs[ref.id] = await readAsDataURL(t); } catch (e) {} }
+  blobs.set(ref.id, file);
+  return ref;
+}
+function startUpload(ref, labelFn) {
+  enqueue(async () => {
+    const file = blobs.get(ref.id);
+    if (!file) { ref.status = "err"; refresh(ref); return; }
+    ref.status = "up"; refresh(ref);
+    try {
+      let body = file, mime = file.type || "application/octet-stream", name = file.name || "file";
+      if (file.type.startsWith("image/") && ref.kind !== "logo" && file.size > 400 * 1024) {
+        const s = await shrink(file, 1800, .86);
+        if (s && s.size < file.size) { body = s; mime = "image/jpeg"; name = name.replace(/\.\w+$/, "") + ".jpg"; }
+      }
+      if (body.size > 24 * 1024 * 1024) { ref.status = "err"; ref.err = "הקובץ גדול מדי (עד 24MB)"; refresh(ref); return; }
+      const b64 = (await readAsDataURL(body)).split(",")[1];
+      const r = await api("upload", { fid: ref.id, kind: ref.kind, name, mime, b64, label: labelFn ? labelFn() : "" });
+      if (r.ok) { ref.status = "ok"; ref.driveId = r.driveId; ref.err = ""; blobs.delete(ref.id); }
+      else { ref.status = "err"; ref.err = r.err === "too_many" ? "הגענו למגבלת הקבצים" : "לא עלה"; }
+    } catch (e) { ref.status = "err"; ref.err = "לא עלה"; }
+    refresh(ref); changed();
+  });
+}
+const stTxt = f => !f ? "" : f.status === "ok" ? '<span class="st ok">✓ הועלה</span>' :
+  f.status === "up" ? '<span class="st">עולה…</span>' :
+  `<span class="st err">${esc(f.err || "לא עלה")}${blobs.has(f.id) ? ` · <button type="button" class="rm" data-retry="${f.id}" style="font-size:13px;color:inherit;text-decoration:underline">לנסות שוב</button>` : " · אפשר לבחור שוב"}</span>`;
+const icon = f => thumbs[f.id] ? `<img src="${thumbs[f.id]}" alt="">` : `<span class="fi" aria-hidden="true">${/\.pdf$/i.test(f.name) ? "📄" : /\.(xlsx?|csv)$/i.test(f.name) ? "📊" : /\.(docx?)$/i.test(f.name) ? "📝" : f.status === "ok" ? "🖼️" : "📎"}</span>`;
+
+/** תיבת העלאה כללית: single = ref אחד, אחרת רשימה */
+function fileBox(el, { kind, path, single, accept, title, sub }) {
+  const val = get(path);
+  const list = single ? (val ? [val] : []) : (val || []);
+  let html = "";
+  if (single && val && kind === "logo") {
+    html = `<div class="logo-prev">${thumbs[val.id] ? `<img src="${thumbs[val.id]}" alt="הלוגו שהועלה">` : `<span class="fi">🖼️</span>`}<div>${esc(val.name)}<br>${stTxt(val)}</div>
+      <button type="button" class="rm" data-rmf="${path}" aria-label="הסרת הלוגו">✕</button></div>`;
+  } else {
+    if (!single || !val) html += `<label class="drop"><span class="ic" aria-hidden="true">${kind === "logo" ? "✨" : "📎"}</span><b>${title}</b><small>${sub}</small>
+      <input type="file" ${accept ? `accept="${accept}"` : ""} ${single ? "" : "multiple"} data-up="${path}" data-kind="${kind}" aria-label="${title}"></label>`;
+    if (list.length) html += `<div class="files">` + list.map((f, i) => `<div class="file">${icon(f)}<span class="nm">${esc(f.name)}</span>${stTxt(f)}
+      <button type="button" class="rm" data-rmf="${path}" data-i="${i}" aria-label="הסרת ${esc(f.name)}">✕</button></div>`).join("") + `</div>`;
+  }
+  el.innerHTML = html;
+}
+
+document.addEventListener("change", async e => {
+  const inp = e.target.closest("input[data-up]");
+  if (!inp || !inp.files.length) return;
+  const path = inp.dataset.up, kind = inp.dataset.kind;
+  const files = [...inp.files]; inp.value = "";
+  if (path === "look.logo" || path === "look.kashrutFile") {
+    const ref = await newFileRef(files[0], kind); set(path, ref);
+    if (path === "look.logo") d.look.noLogo = false;
+    startUpload(ref);
+  } else {
+    const arr = get(path) || []; set(path, arr);
+    for (const f of files) { const ref = await newFileRef(f, kind); arr.push(ref); startUpload(ref); }
+  }
+  render(); changed();
+});
+document.addEventListener("click", e => {
+  const rm = e.target.closest("[data-rmf]");
+  if (rm) {
+    const path = rm.dataset.rmf;
+    if (rm.dataset.i != null && Array.isArray(get(path))) get(path).splice(+rm.dataset.i, 1); else set(path, null);
+    render(); changed(); return;
+  }
+  const rt = e.target.closest("[data-retry]");
+  if (rt) {
+    const id = rt.dataset.retry;
+    const all = [d.look.logo, d.look.kashrutFile, ...d.priceList, ...d.extra.files, ...d.products.map(p => p.img)].filter(Boolean);
+    const ref = all.find(f => f.id === id);
+    const p = d.products.find(p => p.img && p.img.id === id);
+    if (ref) startUpload(ref, p ? () => p.name : null);
+  }
+});
+
+/* ===== מוצרים ===== */
+async function addProductsFromFiles(files) {
+  const list = [...files].filter(f => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
+  for (const f of list) {
+    const p = { id: uid(), name: "", price: "", cat: d.cats.length === 1 ? d.cats[0] : "", desc: "", options: "", img: await newFileRef(f, "product") };
+    d.products.push(p);
+    startUpload(p.img, () => p.name);
+  }
+  renderProducts(); changed();
+  if (list.length) setTimeout(() => { const first = $$("#prods .prod input[name=name]").find(i => !i.value); first?.focus({ preventScroll: false }); }, 50);
+}
+function renderProducts() {
+  const box = $("#prods");
+  const catOpts = c => `<option value="">${d.cats.length ? "קטגוריה…" : "אפשר להוסיף קטגוריות למעלה"}</option>` + d.cats.map(x => `<option ${x === c ? "selected" : ""}>${esc(x)}</option>`).join("");
+  box.innerHTML = d.products.map((p, i) => `
+    <div class="prod" data-pid="${p.id}">
+      <label class="ph" aria-label="${p.img ? "החלפת תמונה" : "הוספת תמונה"} למוצר ${i + 1}">
+        ${p.img && thumbs[p.img.id] ? `<img src="${thumbs[p.img.id]}" alt="">` : `<span aria-hidden="true" style="font-size:24px">${p.img ? "🖼️" : "＋"}</span>`}
+        ${p.img ? `<span class="badge">${badge(p.img)}</span>` : ""}
+        <input type="file" accept="image/*" data-pimg="${p.id}">
+      </label>
+      <div>
+        <div class="row">
+          <input type="text" name="name" value="${esc(p.name)}" placeholder="שם המוצר" aria-label="שם מוצר ${i + 1}" maxlength="80">
+          <span class="price"><input type="number" name="price" value="${esc(p.price)}" placeholder="מחיר" aria-label="מחיר מוצר ${i + 1} בשקלים" inputmode="decimal" min="0" step="any"></span>
+        </div>
+        <select name="cat" aria-label="קטגוריה למוצר ${i + 1}" ${d.cats.length ? "" : "hidden"}>${catOpts(p.cat)}</select>
+        <div class="tools">
+          <details ${p.desc || p.options ? "open" : ""}><summary>+ תיאור, גדלים או טעמים</summary>
+            <textarea name="desc" placeholder="תיאור קצר (לא חובה)" aria-label="תיאור מוצר ${i + 1}" maxlength="600">${esc(p.desc)}</textarea>
+            <textarea name="options" placeholder="גדלים, טעמים או תוספות, ומחיר לכל אחד אם משתנה. למשל: קטן 120, גדול 180" aria-label="אפשרויות למוצר ${i + 1}" maxlength="600">${esc(p.options)}</textarea>
+          </details>
+          <button type="button" class="rm" data-rmp="${p.id}" aria-label="מחיקת מוצר ${i + 1}" title="מחיקה">🗑</button>
+        </div>
+        <div class="perr" style="margin-top:4px">${p.img && p.img.status === "err" ? stTxt(p.img) : ""}</div>
+      </div>
+    </div>`).join("");
+  $("#addProd").textContent = d.products.length ? "+ עוד מוצר בלי תמונה" : "+ מוצר בלי תמונה";
+}
+$("#prods").addEventListener("input", e => {
+  const card = e.target.closest(".prod"); if (!card) return;
+  const p = d.products.find(x => x.id === card.dataset.pid);
+  if (p && e.target.name) { p[e.target.name] = e.target.value; changed(); }
+});
+$("#prods").addEventListener("change", async e => {
+  const inp = e.target.closest("input[data-pimg]");
+  if (inp && inp.files[0]) {
+    const p = d.products.find(x => x.id === inp.dataset.pimg);
+    p.img = await newFileRef(inp.files[0], "product"); startUpload(p.img, () => p.name);
+    renderProducts(); changed();
+  }
+});
+$("#prods").addEventListener("click", e => {
+  const b = e.target.closest("[data-rmp]"); if (!b) return;
+  const i = d.products.findIndex(x => x.id === b.dataset.rmp);
+  const p = d.products[i];
+  if ((p.name || p.price || p.img) && !confirm("למחוק את המוצר" + (p.name ? ` "${p.name}"` : "") + "?")) return;
+  d.products.splice(i, 1); renderProducts(); changed();
+});
+$("#prodFiles").addEventListener("change", e => { addProductsFromFiles(e.target.files); e.target.value = ""; });
+const drop = $("#prodDrop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addProductsFromFiles(e.dataTransfer.files));
+$("#addProd").addEventListener("click", () => {
+  d.products.push({ id: uid(), name: "", price: "", cat: d.cats.length === 1 ? d.cats[0] : "", desc: "", options: "", img: null });
+  renderProducts(); changed(); $$("#prods .prod").at(-1)?.querySelector("input[name=name]").focus();
+});
+
+/* קטגוריות */
+function addCat() {
+  const v = $("#catInput").value.trim(); if (!v) return;
+  if (!d.cats.includes(v)) d.cats.push(v);
+  $("#catInput").value = ""; renderCats(); renderProducts(); changed(); $("#catInput").focus();
+}
+$("#catAdd").addEventListener("click", addCat);
+$("#catInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCat(); } });
+function renderCats() {
+  $("#cats").innerHTML = d.cats.map((c, i) => `<span class="chip x">${esc(c)}<button type="button" data-rmc="${i}" aria-label="הסרת הקטגוריה ${esc(c)}">×</button></span>`).join("");
+}
+$("#cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-rmc]"); if (!b) return;
+  const c = d.cats.splice(+b.dataset.rmc, 1)[0];
+  d.products.forEach(p => { if (p.cat === c) p.cat = ""; });
+  renderCats(); renderProducts(); changed();
+});
+
+/* ===== צ'יפים ושדות ===== */
+function chipGroup(el, items, { path, multi, onPick }) {
+  el.innerHTML = items.map(x => { const [v, lbl] = Array.isArray(x) ? x : [x, x];
+    return `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false">${esc(lbl)}</button>`; }).join("");
+  el.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const v = b.dataset.v;
+    if (multi) { const arr = get(path) || []; const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); set(path, arr); }
+    else set(path, get(path) === v ? "" : v);
+    onPick && onPick(); syncChips(); changed();
+  });
+  el.dataset.path = path; el.dataset.multi = multi ? "1" : "";
+}
+function syncChips() {
+  $$("[data-path]").forEach(el => {
+    const v = get(el.dataset.path);
+    $$(".chip", el).forEach(b => b.setAttribute("aria-pressed", el.dataset.multi ? String((v || []).includes(b.dataset.v)) : String(v === b.dataset.v)));
+  });
+  $$("[data-yn]").forEach(el => $$(".chip", el).forEach(b => b.setAttribute("aria-pressed", String(get(el.dataset.yn) === b.dataset.v))));
+  $$("[data-tog]").forEach(b => b.setAttribute("aria-pressed", String(!!get(b.dataset.tog))));
+  $$(".sw").forEach(b => b.setAttribute("aria-pressed", String(d.look.color === b.dataset.v)));
+  $("#noLogo").setAttribute("aria-pressed", String(!!d.look.noLogo));
+  $("#biz_typeOther").style.display = d.biz.type === "אחר" ? "" : "none";
+  $("#kashBox").style.display = d.look.kashrut === "yes" ? "" : "none";
+  $("#o_area").style.display = d.orders.delivery ? "" : "none";
+  $("#o_pickup").style.display = d.orders.pickup ? "" : "none";
+  $("#o_cutOther").style.display = d.orders.cutoff === "אחר" ? "" : "none";
+}
+chipGroup($("#typeChips"), TYPES, { path: "biz.type" });
+chipGroup($("#days"), DAYS, { path: "orders.days", multi: true });
+chipGroup($("#cutoff"), CUTOFF, { path: "orders.cutoff" });
+chipGroup($("#pay"), PAY, { path: "orders.payment", multi: true });
+$("#swatches").innerHTML = COLORS.map(([c, n]) => `<button type="button" class="sw ${c === "any" ? "any" : ""}" data-v="${c}" aria-pressed="false" aria-label="${n}" title="${n}" ${c !== "any" ? `style="background:${c}"` : ""}></button>`).join("");
+$("#swatches").addEventListener("click", e => { const b = e.target.closest(".sw"); if (!b) return; d.look.color = d.look.color === b.dataset.v ? "" : b.dataset.v; syncChips(); changed(); });
+$$("[data-yn]").forEach(el => el.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; set(el.dataset.yn, get(el.dataset.yn) === b.dataset.v ? "" : b.dataset.v); syncChips(); changed(); }));
+$$("[data-tog]").forEach(b => b.addEventListener("click", () => { set(b.dataset.tog, !get(b.dataset.tog)); syncChips(); changed(); }));
+$("#noLogo").addEventListener("click", () => { d.look.noLogo = !d.look.noLogo; if (d.look.noLogo) d.look.logo = null; render(); changed(); });
+$$("[data-k]").forEach(el => el.addEventListener("input", () => { set(el.dataset.k, el.value); changed(); }));
+function fillFields() { $$("[data-k]").forEach(el => { el.value = get(el.dataset.k) ?? ""; }); }
+
+/* ===== סיכום ===== */
+function renderSummary() {
+  const prods = d.products.filter(p => p.name || p.img);
+  const missingPrice = prods.filter(p => p.name && !p.price).length;
+  const items = [
+    ["שם העסק", d.biz.name, 1], ["לוגו", d.look.logo ? "הועלה ✓" : d.look.noLogo ? "אין כרגע" : "", 2],
+    ["טלפון ומייל לחנות", [d.contact.phone, d.contact.email].filter(Boolean).join(" · "), 3],
+    ["מוצרים", prods.length ? `${prods.length} מוצרים${missingPrice ? ` (ל-${missingPrice} עוד אין מחיר)` : ""}` : (d.priceList.length ? "הועלה מחירון ✓" : ""), 4],
+    ["איך מקבלים", [d.orders.delivery && "משלוח", d.orders.pickup && "איסוף עצמי"].filter(Boolean).join(" + "), 5],
+  ];
+  $("#summary").innerHTML = `<span class="l">מה יש לנו עד עכשיו</span>` + items.map(([k, v, s]) =>
+    `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--blush100)">
+      <span>${v ? "✅" : "⚪"} ${k}</span>
+      ${v ? `<span style="color:var(--muted);text-align:left">${esc(v)}</span>` : `<button type="button" class="skipq" style="width:auto;margin:0" data-go="${s}">להשלים</button>`}
+    </div>`).join("") + `<p class="hint" style="margin:10px 0 0">מה שחסר אפשר גם להשלים אחר כך, או שנשלים ביחד.</p>`;
+}
+$("#summary").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
+
+/* ===== ניווט ===== */
+const badge = f => f.status === "ok" ? "✓" : f.status === "up" ? "עולה…" : "⚠︎";
+/** עדכון מצב העלאה בלי לבנות מחדש את הרשימה (כדי לא לקטוע הקלדה) */
+function refresh(ref) {
+  if (ref.kind !== "product") return renderFiles();
+  const p = d.products.find(x => x.img && x.img.id === ref.id);
+  const card = p && $(`.prod[data-pid="${p.id}"]`);
+  if (!card) return;
+  const b = $(".badge", card); if (b) b.textContent = badge(ref);
+  $(".perr", card).innerHTML = ref.status === "err" ? stTxt(ref) : "";
+}
+function renderFiles() {
+  fileBox($("#logoBox"), { kind: "logo", path: "look.logo", single: true, accept: "image/*,.pdf,.ai,.eps,.svg", title: "העלאת לוגו", sub: "תמונה או קובץ מהמעצבת (PNG, JPG, PDF, AI)" });
+  fileBox($("#kashFileBox"), { kind: "kashrut", path: "look.kashrutFile", single: true, accept: "image/*,.pdf", title: "צילום של התעודה", sub: "לא חובה" });
+  fileBox($("#priceBox"), { kind: "pricelist", path: "priceList", accept: "image/*,.pdf,.xls,.xlsx,.csv,.doc,.docx", title: "העלאת מחירון", sub: "אפשר כמה קבצים" });
+  fileBox($("#extraBox"), { kind: "extra", path: "extra.files", title: "העלאת קבצים", sub: "תמונות, PDF או כל קובץ אחר" });
+  if (step === LAST) renderSummary();
+}
+function render() {
+  renderFiles();
+  renderProducts(); renderCats(); syncChips();
+}
+function go(n, focus = true) {
+  step = Math.max(0, Math.min(7, n));
+  $$(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === step));
+  $("#prog").innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<span class="${i < step ? "past" : i === step ? "on" : ""}"></span>`).join("");
+  $("#prog").style.visibility = step === 0 || step === 7 ? "hidden" : "visible";
+  $("#back").style.display = step === 0 || step === 7 ? "none" : "";
+  $("#nav").style.display = step === 7 ? "none" : "";
+  $("#later").hidden = !(step >= 1 && step <= 5);
+  const nx = $("#next");
+  nx.textContent = step === 0 ? (hasProgress() ? "ממשיכים מאיפה שעצרנו" : "יאללה, מתחילים") : step === LAST ? (submitted ? "שליחת העדכון" : "שליחה 🎉") : step === 5 ? "כמעט סיימנו ←" : "ממשיכים ←";
+  render();
+  if (step > 0 && step !== 7) { d.step = step; persistLocal(); }
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (focus && step > 0) setTimeout(() => $(`.step[data-step="${step}"] h2`)?.focus({ preventScroll: true }), 60);
+}
+function hasProgress() { return !!(d.biz.name || d.products.length || d.look.logo || d.contact.phone); }
+$$(".step h2").forEach(h => h.tabIndex = -1);
+$("#back").addEventListener("click", () => go(step - 1));
+$("#later").addEventListener("click", () => go(step + 1));
+$("#next").addEventListener("click", async () => {
+  if (step === 0) return go(hasProgress() && d.step > 0 && d.step < 7 ? d.step : 1);
+  if (step < LAST) return go(step + 1);
+  const pending = [d.look.logo, d.look.kashrutFile, ...d.priceList, ...d.extra.files, ...d.products.map(p => p.img)].filter(f => f && f.status === "up").length;
+  if (pending) { notice(`עוד ${pending} קבצים עולים. רק רגע, ואז שולחים 🙂`, "warn"); return; }
+  const nx = $("#next"); nx.disabled = true; nx.textContent = "שולחים…";
+  try {
+    clearTimeout(saveTimer);
+    const r = await api("submit", { draft: cleanDraft() });
+    if (!r.ok) throw 0;
+    submitted = true; d.submitted = true; persistLocal(); notice("");
+    go(7); confetti();
+  } catch (e) {
+    notice("השליחה לא הצליחה, כנראה בעיה בחיבור. הכול שמור, אפשר לנסות שוב עוד רגע.", "err");
+  }
+  nx.disabled = false; if (step === LAST) go(LAST, false);
+});
+$("#editAgain").addEventListener("click", () => go(1));
+$("#a11yOpen").addEventListener("click", () => $("#a11y").showModal());
+function notice(msg, kind) {
+  $("#topNotice").innerHTML = msg ? `<div class="notice ${kind}" role="${kind === "err" ? "alert" : "status"}">${esc(msg)}</div>` : "";
+  if (msg) window.scrollTo({ top: 0 });
+}
+window.addEventListener("beforeunload", e => {
+  if (queue.length || active) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ===== קונפטי ===== */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("#confetti"), cx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#3F5E4A", "#CDA095", "#E7C9BF", "#C9963A", "#9DB8A5"];
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5,
+    vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: 4 + Math.random() * 5, a: Math.random() * 6, c: cols[Math.random() * cols.length | 0] }));
+  let t = 0;
+  (function tick() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+    if (++t < 220) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* ===== טעינה ===== */
+async function init() {
+  try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s) d = Object.assign(blank(), s); } catch (e) {}
+  try { thumbs = JSON.parse(localStorage.getItem(LS_THUMBS) || "{}"); } catch (e) {}
+  const fixUp = f => { if (f && f.status === "up") { f.status = "err"; f.err = "לא הסתיים"; } };
+  [d.look.logo, d.look.kashrutFile, ...(d.priceList || []), ...(d.extra.files || []), ...d.products.map(p => p.img)].forEach(fixUp);
+  d.orders.days ??= []; d.orders.payment ??= []; d.extra.files ??= []; d.priceList ??= [];
+  submitted = !!d.submitted;
+
+  if (!DEMO && !code) {
+    $$(".step").forEach(s => s.remove()); $("#nav").remove();
+    notice("הקישור הזה לא שלם. כדאי לפתוח שוב את הקישור המלא שקיבלת, או לבקש קישור חדש 🙂", "warn");
+    return;
+  }
+  if (DEMO) setSave("", WEBHOOK_URL ? "מצב תצוגה" : "תצוגה מקדימה, לא נשמר בשרת");
+  fillFields(); go(0, false);
+
+  if (!DEMO) {
+    setSave("busy", "טוענים…");
+    try {
+      const r = await api("load");
+      if (!r.ok) {
+        $$(".step").forEach(s => s.remove()); $("#nav").remove();
+        notice("הקישור הזה לא מוכר. כדאי לבדוק שהוא הועתק במלואו, או לבקש קישור חדש 🙂", "warn");
+        setSave("", ""); return;
+      }
+      const localTime = d.savedAt || 0;
+      if (r.draft && (!hasProgress() || (r.draft.savedAt || 0) > localTime)) d = Object.assign(blank(), r.draft);
+      if (r.submitted) submitted = true;
+      if (!d.biz.name && r.name) d.biz.name = r.name;
+      if (r.name) $("#h0").textContent = `מקימים את החנות של ${r.name}`;
+      fillFields(); go(0, false); setSave("ok", "מחובר");
+    } catch (e) { setSave("", "נשמר במכשיר"); }
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
