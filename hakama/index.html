@@ -51,6 +51,10 @@ main{max-width:680px;margin:0 auto;padding:22px 18px 120px}
 .field{margin-bottom:18px}
 .field:last-child{margin-bottom:0}
 label.l,.l{display:block;font-weight:700;margin-bottom:6px}
+.req{color:var(--danger);font-weight:700}
+.ferr{display:none;color:var(--danger);font-size:15px;margin-top:6px}
+.field.bad .ferr{display:block}
+.field.bad input{border-color:var(--danger);background:#FDF0EE}
 .hint{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:-2px;margin-bottom:8px}
 .opt{font-weight:400;color:var(--muted);font-size:14px}
 input[type=text],input[type=tel],input[type=email],input[type=number],textarea,select{
@@ -198,8 +202,9 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
     <p class="lead">רק כמה פרטים, כדי שהחנות תרגיש בדיוק כמו העסק שלך.</p>
     <div class="card">
       <div class="field">
-        <label class="l" for="biz_name">איך קוראים לעסק?</label>
-        <input type="text" id="biz_name" data-k="biz.name" autocomplete="organization" maxlength="80">
+        <label class="l" for="biz_name">איך קוראים לעסק? <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="biz_name" data-k="biz.name" autocomplete="organization" maxlength="80" required aria-required="true" aria-describedby="e_name">
+        <span class="ferr" id="e_name">צריך שם לעסק, כדי שנוכל לפתוח את החנות 🙂</span>
       </div>
       <div class="field">
         <label class="l" for="biz_tagline">משפט קצר שמתאר את העסק <span class="opt">(לא חובה)</span></label>
@@ -240,10 +245,11 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
     </div>
     <div class="card">
       <div class="field">
-        <span class="l" id="kashL">להציג תעודת כשרות בחנות?</span>
+        <span class="l" id="kashL">צריך להציג כשרות בחנות?</span>
+        <span class="hint">רלוונטי בעיקר לאוכל. אם לא צריך, אפשר לדלג.</span>
         <div class="yn" role="group" aria-labelledby="kashL" data-yn="look.kashrut">
-          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן</button>
-          <button type="button" class="chip" data-v="no" aria-pressed="false">לא צריך</button>
+          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן, יש תעודת כשרות</button>
+          <button type="button" class="chip" data-v="no" aria-pressed="false">לא רלוונטי לעסק</button>
         </div>
         <div id="kashBox" style="display:none;margin-top:12px">
           <input type="text" id="look_kashrutText" data-k="look.kashrutText" maxlength="120" placeholder="למשל: כשרות רבנות ירושלים" aria-label="פרטי הכשרות">
@@ -257,16 +263,18 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
   <section class="step" data-step="3" aria-labelledby="h3">
     <div class="kicker">שלב 3 מתוך 5</div>
     <h2 id="h3">איך לקוחות יכולים לפנות</h2>
-    <p class="lead">הפרטים האלה יופיעו בחנות, כדי שלקוחות יוכלו לשאול לפני שמזמינים.</p>
+    <p class="lead">הפרטים האלה יופיעו בחנות, כדי שלקוחות יוכלו לשאול לפני שמזמינים. בלי טלפון ומייל אי אפשר לפתוח את החנות, לכן הם חובה.</p>
     <div class="card">
       <div class="field">
-        <label class="l" for="c_phone">טלפון לחנות</label>
-        <input type="tel" id="c_phone" data-k="contact.phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000">
+        <label class="l" for="c_phone">טלפון לחנות <span class="req" aria-hidden="true">*</span></label>
+        <input type="tel" id="c_phone" data-k="contact.phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" required aria-required="true" aria-describedby="e_phone">
+        <span class="ferr" id="e_phone">צריך מספר טלפון תקין, למשל 050-1234567</span>
       </div>
       <div class="field">
-        <label class="l" for="c_email">מייל לחנות</label>
+        <label class="l" for="c_email">מייל לחנות <span class="req" aria-hidden="true">*</span></label>
         <span class="hint">לכאן יגיעו גם ההתראות על הזמנות חדשות.</span>
-        <input type="email" id="c_email" data-k="contact.email" autocomplete="email" maxlength="120" placeholder="name@gmail.com">
+        <input type="email" id="c_email" data-k="contact.email" autocomplete="email" maxlength="120" placeholder="name@gmail.com" required aria-required="true" aria-describedby="e_email">
+        <span class="ferr" id="e_email">צריך כתובת מייל תקינה, למשל name@gmail.com</span>
       </div>
       <div class="field">
         <span class="l" id="waL">להוסיף לחנות כפתור וואטסאפ?</span>
@@ -722,16 +730,16 @@ function renderSummary() {
   const prods = d.products.filter(p => p.name || p.img);
   const missingPrice = prods.filter(p => p.name && !p.price).length;
   const items = [
-    ["שם העסק", d.biz.name, 1], ["לוגו", d.look.logo ? "הועלה ✓" : d.look.noLogo ? "אין כרגע" : "", 2],
-    ["טלפון ומייל לחנות", [d.contact.phone, d.contact.email].filter(Boolean).join(" · "), 3],
+    ["שם העסק", d.biz.name, 1, 1], ["לוגו", d.look.logo ? "הועלה ✓" : d.look.noLogo ? "אין כרגע" : "", 2],
+    ["טלפון ומייל לחנות", validPhone(d.contact.phone) && validEmail(d.contact.email) ? [d.contact.phone, d.contact.email].join(" · ") : "", 3, 1],
     ["מוצרים", prods.length ? `${prods.length} מוצרים${missingPrice ? ` (ל-${missingPrice} עוד אין מחיר)` : ""}` : (d.priceList.length ? "הועלה מחירון ✓" : ""), 4],
     ["איך מקבלים", [d.orders.delivery && "משלוח", d.orders.pickup && "איסוף עצמי"].filter(Boolean).join(" + "), 5],
   ];
-  $("#summary").innerHTML = `<span class="l">מה יש לנו עד עכשיו</span>` + items.map(([k, v, s]) =>
+  $("#summary").innerHTML = `<span class="l">מה יש לנו עד עכשיו</span>` + items.map(([k, v, s, req]) =>
     `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--blush100)">
-      <span>${v ? "✅" : "⚪"} ${k}</span>
+      <span>${v ? "✅" : req ? "❗" : "⚪"} ${k}${!v && req ? ' <span class="req">(חובה)</span>' : ""}</span>
       ${v ? `<span style="color:var(--muted);text-align:left">${esc(v)}</span>` : `<button type="button" class="skipq" style="width:auto;margin:0" data-go="${s}">להשלים</button>`}
-    </div>`).join("") + `<p class="hint" style="margin:10px 0 0">מה שחסר אפשר גם להשלים אחר כך, או שנשלים ביחד.</p>`;
+    </div>`).join("") + `<p class="hint" style="margin:10px 0 0">${items.some(i => i[3] && !i[1]) ? "מה שמסומן בחובה צריך להשלים לפני השליחה. כל השאר אפשר להשלים גם אחר כך." : "מה שחסר אפשר גם להשלים אחר כך, או שנשלים ביחד."}</p>`;
 }
 $("#summary").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
 
@@ -764,7 +772,7 @@ function go(n, focus = true) {
   $("#prog").style.visibility = step === 0 || step === 7 ? "hidden" : "visible";
   $("#back").style.display = step === 0 || step === 7 ? "none" : "";
   $("#nav").style.display = step === 7 ? "none" : "";
-  $("#later").hidden = !(step >= 1 && step <= 5);
+  $("#later").hidden = !(step >= 1 && step <= 5) || step === 1 || step === 3;
   const nx = $("#next");
   nx.textContent = step === 0 ? (hasProgress() ? "ממשיכים מאיפה שעצרנו" : "יאללה, מתחילים") : step === LAST ? (submitted ? "שליחת העדכון" : "שליחה 🎉") : step === 5 ? "כמעט סיימנו ←" : "ממשיכים ←";
   render();
@@ -772,19 +780,41 @@ function go(n, focus = true) {
   window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if (focus && step > 0) setTimeout(() => $(`.step[data-step="${step}"] h2`)?.focus({ preventScroll: true }), 60);
 }
+const validPhone = v => { const n = String(v || "").replace(/[\s\-().]/g, "").replace(/^\+972/, "0"); return /^0\d{8,9}$/.test(n); };
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+const RULES = { 1: [["biz_name", () => String(d.biz.name || "").trim().length > 0]],
+  3: [["c_phone", () => validPhone(d.contact.phone)], ["c_email", () => validEmail(d.contact.email)]] };
+/** בודק שדות חובה בשלב. אם חסר: עובר לשלב, מסמן ומתמקד בשדה הראשון */
+function checkStep(st, jump) {
+  const rules = RULES[st]; if (!rules) return true;
+  let first = null;
+  rules.forEach(([id, ok]) => { const good = ok(); const f = $("#" + id).closest(".field"); f.classList.toggle("bad", !good);
+    $("#" + id).setAttribute("aria-invalid", String(!good)); if (!good && !first) first = id; });
+  if (!first) return true;
+  if (jump && step !== st) { go(st, false); rules.forEach(([id, ok]) => { if (!ok()) { $("#" + id).closest(".field").classList.add("bad"); $("#" + id).setAttribute("aria-invalid", "true"); } }); }
+  setTimeout(() => { const el = $("#" + first); el.focus(); el.scrollIntoView({ block: "center" }); }, 80);
+  return false;
+}
+$$("#biz_name,#c_phone,#c_email").forEach(el => el.addEventListener("input", () => {
+  const f = el.closest(".field"); if (!f.classList.contains("bad")) return;
+  const st = el.id === "biz_name" ? 1 : 3; const r = RULES[st].find(x => x[0] === el.id);
+  if (r[1]()) { f.classList.remove("bad"); el.setAttribute("aria-invalid", "false"); }
+}));
 function hasProgress() { return !!(d.biz.name || d.products.length || d.look.logo || d.contact.phone); }
 $$(".step h2").forEach(h => h.tabIndex = -1);
 $("#back").addEventListener("click", () => go(step - 1));
 $("#later").addEventListener("click", () => go(step + 1));
 $("#next").addEventListener("click", async () => {
   if (step === 0) return go(hasProgress() && d.step > 0 && d.step < 7 ? d.step : 1);
-  if (step < LAST) return go(step + 1);
+  if (step < LAST) { if (!checkStep(step)) return; return go(step + 1); }
+  for (const st of [1, 3]) if (!checkStep(st, true)) return;
   const pending = [d.look.logo, d.look.kashrutFile, ...d.priceList, ...d.extra.files, ...d.products.map(p => p.img)].filter(f => f && f.status === "up").length;
   if (pending) { notice(`עוד ${pending} קבצים עולים. רק רגע, ואז שולחים 🙂`, "warn"); return; }
   const nx = $("#next"); nx.disabled = true; nx.textContent = "שולחים…";
   try {
     clearTimeout(saveTimer);
     const r = await api("submit", { draft: cleanDraft() });
+    if (!r.ok && r.err === "missing_required") { checkStep(1, true) && checkStep(3, true); nx.disabled = false; return; }
     if (!r.ok) throw 0;
     submitted = true; d.submitted = true; persistLocal(); notice("");
     go(7); confetti();
