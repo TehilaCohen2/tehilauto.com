@@ -197,6 +197,7 @@
   .rate label span{display:grid;place-items:center;width:40px;height:40px;margin:auto;border-radius:12px;border:1.5px solid #b8aa90;background:#fff;font-weight:700;color:var(--ink-2);transition:.15s}
   .rate label input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--gold);animation:pop .3s ease}
   .rate label input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+  .grp-note{background:var(--gold-l);border-right:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:8px 0 10px;font-size:15.5px;line-height:1.6;color:var(--ink)}
   .fl{display:block;font-size:14px;font-weight:700;color:var(--ink-2);margin-top:12px}
   .fl+input{margin-top:4px}
   input[dir=ltr]{text-align:right}
@@ -577,11 +578,11 @@
     <div class="q" data-q="free"><label class="qt" for="free">רוצים להוסיף משהו במילים שלכם?</label><span class="hint">לא חובה</span>
       <textarea id="free" name="free" placeholder="מה הכי מעצבן אתכם בניהול היומיומי של העסק?"></textarea>
     </div>
-    <div class="q" data-q="contact"><span class="qt">רוצים לקבל את ההדרכות הקצרות?</span><span class="hint">לא חובה. אפשר גם לשלוח בלי פרטים</span>
+    <div class="q" data-q="contact"><span class="qt">להצטרף לקבוצת הטיפים? 💡</span><p class="grp-note">יש לי קבוצת וואטסאפ שבה אני משתפת <b>טיפים מעשיים להפוך את העסק לאוטומטי</b>: דברים קטנים שאפשר להפעיל לבד וחוסכים עבודה ידנית כל יום. למי שרוצה להצטרף, אפשר להשאיר כאן פרטים ואצרף לקבוצה.</p><span class="hint">לא חובה. אפשר גם לשלוח את השאלון בלי פרטים</span>
       <label class="fl" for="f_name">שם</label><input type="text" id="f_name" name="name" autocomplete="name">
       <label class="fl" for="f_phone">טלפון לוואטסאפ</label><input type="tel" id="f_phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr">
       <label class="fl" for="f_email">מייל</label><input type="email" id="f_email" name="email" autocomplete="email" inputmode="email" dir="ltr">
-      <label class="consent"><input type="checkbox" name="consent" id="consent" value="כן"><span>אני מאשר/ת לתהילה כהן (tehilauto) לשמור את הפרטים כדי לשלוח לי הדרכות ותוכן מקצועי. אפשר להסיר בכל רגע, והפרטים לא יועברו לאף אחד.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" id="consent" value="כן"><span>אישור: תהילה כהן (tehilauto) תשמור את הפרטים כדי לצרף אותי לקבוצת הטיפים ולשלוח לי תוכן מקצועי. אפשר לצאת מהקבוצה ולבקש הסרה בכל רגע, והפרטים לא יועברו לאף אחד.</span></label>
       <div class="errmsg" id="consentErr">כדי לשמור את הפרטים צריך לסמן אישור</div>
     </div>
   </section>
