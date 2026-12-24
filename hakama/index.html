@@ -293,6 +293,25 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
     <p class="lead">בוחרים כמה תמונות בבת אחת, וכל תמונה הופכת למוצר. ליד כל אחת כותבים שם ומחיר, וזהו.</p>
 
     <div class="card">
+      <div class="field">
+        <span class="l" id="waCatL">יש לך קטלוג בוואטסאפ ביזנס?</span>
+        <span class="hint">אם כן, אפשר לדלג על הוספת המוצרים כאן. נעתיק אותם מהקטלוג בשבילך.</span>
+        <div class="yn" role="group" aria-labelledby="waCatL" data-yn="extra.waCatalog">
+          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן, יש קטלוג</button>
+          <button type="button" class="chip" data-v="no" aria-pressed="false">אין קטלוג</button>
+        </div>
+        <div id="waCatBox" style="display:none;margin-top:12px">
+          <input type="tel" id="ex_waPhone" data-k="extra.waPhone" inputmode="tel" maxlength="20" placeholder="המספר של הוואטסאפ העסקי" aria-label="המספר של הוואטסאפ העסקי" aria-describedby="waCatLink">
+          <span class="hint" id="waCatLink" style="margin-top:6px">אם זה אותו מספר מפרטי הקשר, אפשר להשאיר ריק.</span>
+          <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer">
+            <input type="checkbox" id="waConsent" style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green,#3d5a47)">
+            <span>מאשרים להעתיק מהקטלוג בוואטסאפ לחנות ב־Takbit את המוצרים, התמונות, המחירים והתיאורים.</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
       <span class="l" id="catL">קטגוריות <span class="opt">(לא חובה)</span></span>
       <span class="hint">איך לחלק את המוצרים בחנות? למשל: עוגות, עוגיות, מארזים.</span>
       <div class="chips" id="cats" aria-labelledby="catL" style="margin-bottom:10px"></div>
@@ -709,6 +728,9 @@ function syncChips() {
   $("#noLogo").setAttribute("aria-pressed", String(!!d.look.noLogo));
   $("#biz_typeOther").style.display = d.biz.type === "אחר" ? "" : "none";
   $("#kashBox").style.display = d.look.kashrut === "yes" ? "" : "none";
+  $("#waCatBox").style.display = d.extra.waCatalog === "yes" ? "" : "none";
+  $("#waConsent").checked = !!d.extra.waConsent;
+  waLinkHint();
   $("#o_area").style.display = d.orders.delivery ? "" : "none";
   $("#o_pickup").style.display = d.orders.pickup ? "" : "none";
   $("#o_cutOther").style.display = d.orders.cutoff === "אחר" ? "" : "none";
@@ -723,6 +745,18 @@ $$("[data-yn]").forEach(el => el.addEventListener("click", e => { const b = e.ta
 $$("[data-tog]").forEach(b => b.addEventListener("click", () => { set(b.dataset.tog, !get(b.dataset.tog)); syncChips(); changed(); }));
 $("#noLogo").addEventListener("click", () => { d.look.noLogo = !d.look.noLogo; if (d.look.noLogo) d.look.logo = null; render(); changed(); });
 $$("[data-k]").forEach(el => el.addEventListener("input", () => { set(el.dataset.k, el.value); changed(); }));
+/** קישור הקטלוג (wa.me/c/972...) מהמספר שהוזן, או ממספר הטלפון של פרטי הקשר */
+function waCatalogLink() {
+  let n = String(d.extra.waPhone || d.contact.phone || "").replace(/\D/g, "");
+  if (n.startsWith("0")) n = "972" + n.slice(1);
+  return n.length >= 11 ? "wa.me/c/" + n : "";
+}
+function waLinkHint() {
+  const l = waCatalogLink();
+  $("#waCatLink").textContent = l ? `הקטלוג שלך: ${l}` : "אם זה אותו מספר מפרטי הקשר, אפשר להשאיר ריק.";
+}
+$("#waConsent").addEventListener("change", e => { d.extra.waConsent = e.target.checked; changed(); });
+$$("#ex_waPhone,#c_phone").forEach(el => el.addEventListener("input", waLinkHint));
 function fillFields() { $$("[data-k]").forEach(el => { el.value = get(el.dataset.k) ?? ""; }); }
 
 /* ===== סיכום ===== */
@@ -732,7 +766,7 @@ function renderSummary() {
   const items = [
     ["שם העסק", d.biz.name, 1, 1], ["לוגו", d.look.logo ? "הועלה ✓" : d.look.noLogo ? "אין כרגע" : "", 2],
     ["טלפון ומייל לחנות", validPhone(d.contact.phone) && validEmail(d.contact.email) ? [d.contact.phone, d.contact.email].join(" · ") : "", 3, 1],
-    ["מוצרים", prods.length ? `${prods.length} מוצרים${missingPrice ? ` (ל-${missingPrice} עוד אין מחיר)` : ""}` : (d.priceList.length ? "הועלה מחירון ✓" : ""), 4],
+    ["מוצרים", prods.length ? `${prods.length} מוצרים${missingPrice ? ` (ל-${missingPrice} עוד אין מחיר)` : ""}` : (d.priceList.length ? "הועלה מחירון ✓" : (d.extra.waCatalog === "yes" && d.extra.waConsent ? "מהקטלוג בוואטסאפ ✓" : "")), 4],
     ["איך מקבלים", [d.orders.delivery && "משלוח", d.orders.pickup && "איסוף עצמי"].filter(Boolean).join(" + "), 5],
   ];
   $("#summary").innerHTML = `<span class="l">מה יש לנו עד עכשיו</span>` + items.map(([k, v, s, req]) =>
