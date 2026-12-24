@@ -336,8 +336,8 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
 
     <div class="or">או</div>
     <div class="card">
-      <span class="l">יש כבר מחירון או תפריט מוכן?</span>
-      <span class="hint">אפשר פשוט להעלות אותו (PDF, צילום, קובץ אקסל או וורד), ומשם נכניס את המוצרים בשבילך.</span>
+      <span class="l">יש כבר קטלוג, מחירון או תפריט מוכן?</span>
+      <span class="hint">אפשר פשוט להעלות אותו (קטלוג PDF, צילום, קובץ אקסל או וורד), ומשם נכניס את המוצרים בשבילך.</span>
       <div id="priceBox"></div>
     </div>
   </section>
@@ -791,7 +791,7 @@ function refresh(ref) {
 function renderFiles() {
   fileBox($("#logoBox"), { kind: "logo", path: "look.logo", single: true, accept: "image/*,.pdf,.ai,.eps,.svg", title: "העלאת לוגו", sub: "תמונה או קובץ מהמעצבת (PNG, JPG, PDF, AI)" });
   fileBox($("#kashFileBox"), { kind: "kashrut", path: "look.kashrutFile", single: true, accept: "image/*,.pdf", title: "צילום של התעודה", sub: "לא חובה" });
-  fileBox($("#priceBox"), { kind: "pricelist", path: "priceList", accept: "image/*,.pdf,.xls,.xlsx,.csv,.doc,.docx", title: "העלאת מחירון", sub: "אפשר כמה קבצים" });
+  fileBox($("#priceBox"), { kind: "pricelist", path: "priceList", accept: "image/*,.pdf,.xls,.xlsx,.csv,.doc,.docx", title: "העלאת קטלוג או מחירון", sub: "PDF, צילום, אקסל או וורד. אפשר כמה קבצים" });
   fileBox($("#extraBox"), { kind: "extra", path: "extra.files", title: "העלאת קבצים", sub: "תמונות, PDF או כל קובץ אחר" });
   if (step === LAST) renderSummary();
 }
