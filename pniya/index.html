@@ -341,10 +341,10 @@ footer a:hover{text-decoration:underline}
         const w = 720, h = 680;
         const l = Math.max(0, (window.screenX || 0) + ((window.outerWidth || w) - w) / 2);
         const win = window.open(href, "pniya-gmail", "popup=yes,width=" + w + ",height=" + h + ",left=" + l + ",top=60");
-        if (!win) window.open(href, "_blank");
-      } else {
-        location.href = href;
+        return win || window.open(href, "_blank");
       }
+      location.href = href;
+      return true;
     };
     const rows = $("coRows"); rows.innerHTML = "";
     const row = document.createElement("div"); row.className = "co-row";
@@ -356,9 +356,9 @@ footer a:hover{text-decoration:underline}
     // Nativ: besides the email, their own sites-support form. A page cannot fill another site's form,
     // so the request text goes to the clipboard and the form opens in a new tab.
     const nativ = cos.find((c) => c.id === "nativ");
-    let nativNote = "";
+    let nativNote = "", copied = Promise.resolve();
     if (nativ) {
-      try { navigator.clipboard.writeText(body); } catch (e) {}
+      try { copied = navigator.clipboard.writeText(body).catch(() => {}); } catch (e) {}
       const nrow = document.createElement("div"); nrow.className = "co-row";
       const na = document.createElement("a");
       na.className = "btn btn-gold"; na.href = nativ.form; na.target = "_blank"; na.rel = "noopener";
@@ -377,9 +377,13 @@ footer a:hover{text-decoration:underline}
     $("results").hidden = false;
     $("results").scrollIntoView({ behavior: "smooth", block: "start" });
     $("results").focus({ preventScroll: true });
-    open();
-    // The browser usually allows one new window per click; if the form tab is blocked, its button is right there.
-    if (nativ && via !== "gmail") window.open(nativ.form, "_blank");
+    const opened = open();
+    // A browser allows one new window per click: the draft takes it, and Nativ's form opens in this tab.
+    // If the draft window was blocked, stay here so the buttons are still available.
+    if (nativ) {
+      if (via !== "gmail") window.open(nativ.form, "_blank");
+      else if (opened) copied.then(() => setTimeout(() => { location.href = nativ.form; }, 400));
+    }
   });
 
   $("copy").addEventListener("click", async () => {
