@@ -125,6 +125,8 @@ ol.steps li{margin-bottom:12px}
 .privacy p{margin:0}
 
 bdi[dir="ltr"]{white-space:nowrap}
+.nativ-hint{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--gold-soft);color:#5C4314;font-size:14px;line-height:1.55}
+.nativ-hint[hidden]{display:none}
 /* compact: small window opened from the bookmark */
 .compact .full-only,.compact .hero p,.compact .badges,.compact footer,.compact .skip{display:none}
 .compact .hero{padding:14px 0 10px;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -172,6 +174,7 @@ footer a:hover{text-decoration:underline}
         <legend class="label">לאיזו חברת סינון לשלוח?</legend>
         <div class="chips" id="companies"></div>
         <p id="co-err" class="err" role="alert"></p>
+        <p id="nativHint" class="nativ-hint" hidden><b>לפונים לנתיב:</b> מלבד המייל, נפתח גם טופס הפנייה באתר של נתיב. כדאי לוודא שהפנייה נשלחה גם שם: להדביק את הנוסח בשדה "תוכן הפנייה" (<bdi dir="ltr">Ctrl+V</bdi>), למלא שם, טלפון ודוא"ל וללחוץ שליחה.</p>
       </fieldset>
 
       <fieldset class="field">
@@ -272,6 +275,10 @@ footer a:hover{text-decoration:underline}
   // Visit counter: one ping per visit and per draft. No cookies, no personal data, nothing from the form.
   const ping = (data) => { try { navigator.sendBeacon("https://stats.tehilauto.com/hit", JSON.stringify(data)); } catch (e) {} };
   ping({ k: "view", from: /[?&]compact=1/.test(location.search) ? "bookmark" : (/[?&]url=/.test(location.search) ? "link" : "direct") });
+
+  const nativHint = () => { $("nativHint").hidden = !box.querySelector('input[value="nativ"]').checked; };
+  box.addEventListener("change", nativHint);
+  nativHint();
 
   const params = new URLSearchParams(location.search);
   if (params.get("url")) $("urls").value = params.get("url");
