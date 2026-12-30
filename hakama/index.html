@@ -135,6 +135,7 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 .btn.main:hover{background:var(--leafd)}
 .btn.main:disabled{opacity:.6;cursor:default}
 .btn.back{background:#fff;border:1.5px solid var(--blush200);color:var(--ink);padding:15px 18px}
+#later{font-size:17px;font-weight:600;color:var(--ink,#2b2b2b);padding:12px 8px;min-height:48px;text-underline-offset:4px}
 .skipq{display:block;text-align:center;margin-top:10px;font-size:15px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;width:100%}
 
 /* welcome */
@@ -290,36 +291,7 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
   <section class="step" data-step="4" aria-labelledby="h4">
     <div class="kicker">שלב 4 מתוך 5 · החלק הכי כיפי</div>
     <h2 id="h4">המוצרים שלך</h2>
-    <p class="lead">בוחרים כמה תמונות בבת אחת, וכל תמונה הופכת למוצר. ליד כל אחת כותבים שם ומחיר, וזהו.</p>
-
-    <div class="card">
-      <div class="field">
-        <span class="l" id="waCatL">יש לך קטלוג בוואטסאפ ביזנס?</span>
-        <span class="hint">אם כן, אפשר לדלג על הוספת המוצרים כאן. נעתיק אותם מהקטלוג בשבילך.</span>
-        <div class="yn" role="group" aria-labelledby="waCatL" data-yn="extra.waCatalog">
-          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן, יש קטלוג</button>
-          <button type="button" class="chip" data-v="no" aria-pressed="false">אין קטלוג</button>
-        </div>
-        <div id="waCatBox" style="display:none;margin-top:12px">
-          <input type="tel" id="ex_waPhone" data-k="extra.waPhone" inputmode="tel" maxlength="20" placeholder="המספר של הוואטסאפ העסקי" aria-label="המספר של הוואטסאפ העסקי" aria-describedby="waCatLink">
-          <span class="hint" id="waCatLink" style="margin-top:6px">אם זה אותו מספר מפרטי הקשר, אפשר להשאיר ריק.</span>
-          <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer">
-            <input type="checkbox" id="waConsent" style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green,#3d5a47)">
-            <span>מאשרים להעתיק מהקטלוג בוואטסאפ לחנות ב־Takbit את המוצרים, התמונות, המחירים והתיאורים.</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="l" id="catL">קטגוריות <span class="opt">(לא חובה)</span></span>
-      <span class="hint">איך לחלק את המוצרים בחנות? למשל: עוגות, עוגיות, מארזים.</span>
-      <div class="chips" id="cats" aria-labelledby="catL" style="margin-bottom:10px"></div>
-      <div class="inline">
-        <input type="text" id="catInput" maxlength="40" placeholder="שם קטגוריה" aria-label="שם קטגוריה חדשה" enterkeyhint="done">
-        <button type="button" class="small-btn" id="catAdd">הוספה</button>
-      </div>
-    </div>
+    <p class="lead">בוחרים כמה תמונות בבת אחת, וכל תמונה הופכת למוצר. ליד כל אחת כותבים שם ומחיר, ובסוף מוסיפים קטגוריות.</p>
 
     <label class="drop" id="prodDrop">
       <span class="ic" aria-hidden="true">📸</span>
@@ -339,6 +311,37 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
       <span class="l">יש כבר קטלוג, מחירון או תפריט מוכן?</span>
       <span class="hint">אפשר פשוט להעלות אותו (קטלוג PDF, צילום, קובץ אקסל או וורד), ומשם נכניס את המוצרים בשבילך.</span>
       <div id="priceBox"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="field">
+        <span class="l" id="waCatL">יש לך קטלוג בוואטסאפ ביזנס?</span>
+        <span class="hint">אם כן, אפשר לדלג על הוספת המוצרים כאן. נעתיק אותם מהקטלוג בשבילך.</span>
+        <div class="yn" role="group" aria-labelledby="waCatL" data-yn="extra.waCatalog">
+          <button type="button" class="chip" data-v="yes" aria-pressed="false">כן, יש קטלוג</button>
+          <button type="button" class="chip" data-v="no" aria-pressed="false">אין קטלוג</button>
+        </div>
+        <div id="waCatBox" style="display:none;margin-top:12px">
+          <input type="tel" id="ex_waPhone" data-k="extra.waPhone" inputmode="tel" maxlength="20" placeholder="המספר של הוואטסאפ העסקי" aria-label="המספר של הוואטסאפ העסקי" aria-describedby="waCatLink">
+          <span class="hint" id="waCatLink" style="margin-top:6px">אם זה אותו מספר מפרטי הקשר, אפשר להשאיר ריק.</span>
+          <label class="consent" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer">
+            <input type="checkbox" id="waConsent" style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green,#3d5a47)">
+            <span>מאשרים להעתיק מהקטלוג בוואטסאפ לחנות ב־Takbit את המוצרים, התמונות, המחירים והתיאורים.</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="field">
+        <span class="l" id="catL">קטגוריות <span class="req" aria-hidden="true">*</span></span>
+        <span class="hint">איך לחלק את המוצרים בחנות? למשל: עוגות, עוגיות, מארזים. אחרי שמוסיפים קטגוריות, ליד כל מוצר למעלה אפשר לבחור את הקטגוריה שלו.</span>
+        <div class="chips" id="cats" aria-labelledby="catL" style="margin-bottom:10px"></div>
+        <div class="inline">
+          <input type="text" id="catInput" maxlength="40" placeholder="שם קטגוריה" aria-label="שם קטגוריה חדשה" enterkeyhint="done" aria-required="true" aria-describedby="e_cat">
+          <button type="button" class="small-btn" id="catAdd">הוספה</button>
+        </div>
+        <span class="ferr" id="e_cat">צריך לפחות קטגוריה אחת. כותבים שם ולוחצים "הוספה" 🙂</span>
+      </div>
     </div>
   </section>
 
@@ -438,7 +441,7 @@ dialog::backdrop{background:rgba(58,46,43,.35)}
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwRxH3_G3RZnsFLlOvBnz91i2cKbWHEFRLPCh923mjgsqHfY3BIBjD1COB3ZmMrVw6L/exec"; // כתובת ה-Apps Script שמסתיימת ב-/exec
 const LAST = 6;        // השלב האחרון לפני "תודה"
 
-const TYPES = ["מאפייה וקונדיטוריה","קייטרינג ואוכל ביתי","מתנות ומארזים","פרחים ואירועים","שוקולד ופרלינים","גבינות ומעדנייה","ירקות ופירות","עבודות יד ואומנות","דפוס והדפסות","ביגוד וטקסטיל","תכשיטים","קוסמטיקה טבעית","צעצועים","אחר"];
+const TYPES = ["מאפייה וקונדיטוריה","קייטרינג ואוכל ביתי","מתנות ומארזים","פרחים ואירועים","שוקולד ופרלינים","גבינות ומעדנייה","ירקות ופירות","עבודות יד ואומנות","ביגוד ותכשיטים","קוסמטיקה טבעית","אחר"];
 const COLORS = [["#3F5E4A","ירוק עלה"],["#2F4A6B","כחול עמוק"],["#7A4B8C","סגול"],["#B8476A","ורוד פטל"],["#C9963A","זהב"],["#B5653A","טרקוטה"],["#8A6A55","חום קפה"],["#2B2B2B","שחור אלגנטי"],["any","לא משנה לי, שתבחרו"]];
 const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי"];
 const CUTOFF = ["באותו יום","יום לפני","יומיים לפני","שבוע לפני","אחר"];
@@ -630,7 +633,7 @@ async function addProductsFromFiles(files) {
 }
 function renderProducts() {
   const box = $("#prods");
-  const catOpts = c => `<option value="">${d.cats.length ? "קטגוריה…" : "אפשר להוסיף קטגוריות למעלה"}</option>` + d.cats.map(x => `<option ${x === c ? "selected" : ""}>${esc(x)}</option>`).join("");
+  const catOpts = c => `<option value="">${d.cats.length ? "קטגוריה…" : "מוסיפים קטגוריות למטה"}</option>` + d.cats.map(x => `<option ${x === c ? "selected" : ""}>${esc(x)}</option>`).join("");
   box.innerHTML = d.products.map((p, i) => `
     <div class="prod" data-pid="${p.id}">
       <label class="ph" aria-label="${p.img ? "החלפת תמונה" : "הוספת תמונה"} למוצר ${i + 1}">
@@ -691,6 +694,7 @@ function addCat() {
   const v = $("#catInput").value.trim(); if (!v) return;
   if (!d.cats.includes(v)) d.cats.push(v);
   $("#catInput").value = ""; renderCats(); renderProducts(); changed(); $("#catInput").focus();
+  const cf = $("#catInput").closest(".field"); cf.classList.remove("bad"); $("#catInput").setAttribute("aria-invalid", "false");
 }
 $("#catAdd").addEventListener("click", addCat);
 $("#catInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addCat(); } });
@@ -767,6 +771,7 @@ function renderSummary() {
     ["שם העסק", d.biz.name, 1, 1], ["לוגו", d.look.logo ? "הועלה ✓" : d.look.noLogo ? "אין כרגע" : "", 2],
     ["טלפון ומייל לחנות", validPhone(d.contact.phone) && validEmail(d.contact.email) ? [d.contact.phone, d.contact.email].join(" · ") : "", 3, 1],
     ["מוצרים", prods.length ? `${prods.length} מוצרים${missingPrice ? ` (ל-${missingPrice} עוד אין מחיר)` : ""}` : (d.priceList.length ? "הועלה מחירון ✓" : (d.extra.waCatalog === "yes" && d.extra.waConsent ? "מהקטלוג בוואטסאפ ✓" : "")), 4],
+    ["קטגוריות", d.cats.join(", "), 4, 1],
     ["איך מקבלים", [d.orders.delivery && "משלוח", d.orders.pickup && "איסוף עצמי"].filter(Boolean).join(" + "), 5],
   ];
   $("#summary").innerHTML = `<span class="l">מה יש לנו עד עכשיו</span>` + items.map(([k, v, s, req]) =>
@@ -806,7 +811,7 @@ function go(n, focus = true) {
   $("#prog").style.visibility = step === 0 || step === 7 ? "hidden" : "visible";
   $("#back").style.display = step === 0 || step === 7 ? "none" : "";
   $("#nav").style.display = step === 7 ? "none" : "";
-  $("#later").hidden = !(step >= 1 && step <= 5) || step === 1 || step === 3;
+  $("#later").hidden = !(step >= 1 && step <= 5) || step === 1 || step === 3 || step === 4;
   const nx = $("#next");
   nx.textContent = step === 0 ? (hasProgress() ? "ממשיכים מאיפה שעצרנו" : "יאללה, מתחילים") : step === LAST ? (submitted ? "שליחת העדכון" : "שליחה 🎉") : step === 5 ? "כמעט סיימנו ←" : "ממשיכים ←";
   render();
@@ -817,7 +822,8 @@ function go(n, focus = true) {
 const validPhone = v => { const n = String(v || "").replace(/[\s\-().]/g, "").replace(/^\+972/, "0"); return /^0\d{8,9}$/.test(n); };
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
 const RULES = { 1: [["biz_name", () => String(d.biz.name || "").trim().length > 0]],
-  3: [["c_phone", () => validPhone(d.contact.phone)], ["c_email", () => validEmail(d.contact.email)]] };
+  3: [["c_phone", () => validPhone(d.contact.phone)], ["c_email", () => validEmail(d.contact.email)]],
+  4: [["catInput", () => d.cats.length > 0]] };
 /** בודק שדות חובה בשלב. אם חסר: עובר לשלב, מסמן ומתמקד בשדה הראשון */
 function checkStep(st, jump) {
   const rules = RULES[st]; if (!rules) return true;
@@ -839,9 +845,10 @@ $$(".step h2").forEach(h => h.tabIndex = -1);
 $("#back").addEventListener("click", () => go(step - 1));
 $("#later").addEventListener("click", () => go(step + 1));
 $("#next").addEventListener("click", async () => {
+  if (step === 4 && $("#catInput").value.trim()) addCat();
   if (step === 0) return go(hasProgress() && d.step > 0 && d.step < 7 ? d.step : 1);
   if (step < LAST) { if (!checkStep(step)) return; return go(step + 1); }
-  for (const st of [1, 3]) if (!checkStep(st, true)) return;
+  for (const st of [1, 3, 4]) if (!checkStep(st, true)) return;
   const pending = [d.look.logo, d.look.kashrutFile, ...d.priceList, ...d.extra.files, ...d.products.map(p => p.img)].filter(f => f && f.status === "up").length;
   if (pending) { notice(`עוד ${pending} קבצים עולים. רק רגע, ואז שולחים 🙂`, "warn"); return; }
   const nx = $("#next"); nx.disabled = true; nx.textContent = "שולחים…";
